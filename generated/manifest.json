@@ -1,0 +1,23 @@
+{
+  "spec": "C:\\Users\\USER\\.gemini\\antigravity\\scratch\\SQE-FinalProject-Pretalx\\api\\openapi.yaml",
+  "schemas": {
+    "SubmissionCreateRequest": {
+      "file": "SubmissionCreateRequest.json",
+      "total_cases": 51,
+      "accept_cases": 29,
+      "reject_cases": 22
+    },
+    "SubmissionPatchRequest": {
+      "file": "SubmissionPatchRequest.json",
+      "total_cases": 43,
+      "accept_cases": 30,
+      "reject_cases": 13
+    },
+    "ReviewCreateRequest": {
+      "file": "ReviewCreateRequest.json",
+      "total_cases": 19,
+      "accept_cases": 12,
+      "reject_cases": 7
+    }
+  }
+}
