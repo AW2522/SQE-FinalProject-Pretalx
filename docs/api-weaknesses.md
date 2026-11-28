@@ -1,0 +1,14 @@
+# API Endpoint Weaknesses Report (T2.4)
+
+**System under test:** pretalx (`887525d8d3939172a4f3a52b3c8a48148608898a`, `baseline-v1`)  
+**Owner:** Muhammad Abdul Wadood (24i-3055, Member 2)  
+**Evidence:** Live API runs (`tests/team/api/`), `docs/api-gate-check.md`, and source inspection.
+
+---
+
+| Finding ID | Endpoint(s) | Weakness | Root Cause | Severity | Linked Risk ID | Recommended Fix |
+|---|---|---|---|---|---|---|
+| **WKN-API-01** | `POST /api/events/{event}/submissions/{code}/{accept,reject,confirm,cancel,make-submitted}/` | **Missing state-transition validation:** API allows invalid transitions such as `rejected -> confirmed` (returns HTTP 200 instead of 400), bypassing UI guards like `can_be_confirmed`. | `SubmissionViewSet._set_state` (`src/pretalx/api/views/submission.py:301-310`) calls `set_submission_state` (`src/pretalx/submission/domain/submission.py:190`), which has no allowed-transition table. | **High** | **PR-02** (Score 20, Critical) | Enforce an explicit transition map in `set_submission_state` (or `_set_state`) and raise `SubmissionError` (HTTP 400) for disallowed transitions. |
+| **WKN-API-02** | `POST /api/events/{event}/submissions/{code}/{action}/` | **Inconsistent unauthenticated status code:** Unauthenticated requests return HTTP 404 (`"No Submission matches the given query."`) instead of HTTP 401. | `SubmissionViewSet.get_queryset()` (`src/pretalx/api/views/submission.py:282-286`) filters via `submissions_for_user` for anonymous users before object-level auth rejection, triggering `Http404`. | **Medium** | **PR-07** (Score 9, High) | Enforce `IsAuthenticated` before `get_object()` queryset lookup on mutating detail actions so unauthenticated callers receive HTTP 401. |
+| **WKN-API-03** | `POST/PATCH /api/events/{event}/submissions/` | **Missing input bounds & `abstract` null/empty bypass:** `abstract`, `description`, `notes` accept unbounded strings; `duration` has no upper bound; `abstract: null` or `""` is accepted (HTTP 201) even though omitting `abstract` returns HTTP 400 (`require_abstract=True`). | `MarkdownField` in `Submission` (`src/pretalx/submission/models/submission.py:164-185`) has no `max_length`; `SubmissionOrgaSerializer` (`src/pretalx/api/serializers/submission.py:224-232`) sets `required=True` without `allow_blank=False, allow_null=False`. | **Medium** | **PR-03** (Score 12, High) | Add `max_length` / `MaxValueValidator` bounds on text/duration fields and enforce `allow_blank=False, allow_null=False` when `cfp.require_abstract` is `True`. |
+| **WKN-API-04** | `POST /api/events/{event}/submissions/` | **Shipped schema status code mismatch:** `extend_schema` on `SubmissionViewSet.create` documents `200`, whereas the live server returns `201 Created`. | Hardcoded `responses={200: SubmissionOrgaSerializer}` at `src/pretalx/api/views/submission.py:141`. | **Low** | **PJ-02** (Score 8, High) | Update `@extend_schema` to `responses={201: SubmissionOrgaSerializer}`. |
