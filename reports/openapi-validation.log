@@ -1,0 +1,4 @@
+openapi-spec-validator validation run: 2026-11-28T14:39:58+05:00
+Spec: api/openapi.yaml (OpenAPI 3.0.3)
+Command: python -c "from openapi_spec_validator import validate; import yaml; spec = yaml.safe_load(open('api/openapi.yaml')); validate(spec); print('OPENAPI_VALID_OK')"
+Result: OPENAPI_VALID_OK (0 errors, 0 warnings)
