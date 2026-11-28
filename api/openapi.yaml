@@ -1,0 +1,494 @@
+openapi: 3.0.3
+info:
+  title: pretalx Submission & Review Workflow API (SQE Member 2)
+  version: "1.0.0"
+  description: >
+    OpenAPI 3.0.3 specification covering only the endpoints used by Workflow 1
+    (Speaker proposal submission/edit) and Workflow 2 (Organiser/Reviewer review
+    and state management) for pretalx baseline commit 887525d.
+
+servers:
+  - url: http://localhost:8000
+    description: Local pretalx SQE development server
+
+security:
+  - TokenAuth: []
+
+components:
+  securitySchemes:
+    TokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: "Format: Token <api_token>"
+
+  parameters:
+    EventSlug:
+      name: event
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 50
+        pattern: "^[a-zA-Z0-9_-]+$"
+      example: sqe-conf
+    SubmissionCode:
+      name: code
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 16
+        pattern: "^[A-Z0-9]+$"
+
+  schemas:
+    SubmissionState:
+      type: string
+      enum:
+        - submitted
+        - accepted
+        - confirmed
+        - rejected
+        - canceled
+        - withdrawn
+        - draft
+
+    SubmissionCreateRequest:
+      type: object
+      required:
+        - title
+        - submission_type
+        - abstract
+        - content_locale
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: Proposal title (BR-01)
+        submission_type:
+          type: integer
+          enum:
+            - 1
+          description: ID of an existing SubmissionType for the event
+        abstract:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        duration:
+          type: integer
+          minimum: 0
+          nullable: false
+          description: Duration in minutes
+        slot_count:
+          type: integer
+          minimum: 1
+          maximum: 1
+          default: 1
+          description: Number of talk slots (BR-01; event allows 1)
+        content_locale:
+          type: string
+          enum:
+            - en
+          default: en
+        do_not_record:
+          type: boolean
+          default: false
+        is_featured:
+          type: boolean
+          default: false
+
+    SubmissionPatchRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        abstract:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        duration:
+          type: integer
+          minimum: 0
+          nullable: false
+        slot_count:
+          type: integer
+          minimum: 1
+          maximum: 1
+        pending_state:
+          type: string
+          nullable: true
+          enum:
+            - accepted
+            - confirmed
+            - rejected
+            - canceled
+            - withdrawn
+            - draft
+        is_featured:
+          type: boolean
+
+    SubmissionResponse:
+      type: object
+      required:
+        - code
+        - title
+        - submission_type
+        - state
+      properties:
+        code:
+          type: string
+        title:
+          type: string
+        submission_type:
+          type: integer
+        state:
+          $ref: "#/components/schemas/SubmissionState"
+        pending_state:
+          type: string
+          nullable: true
+        abstract:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        duration:
+          type: integer
+          nullable: true
+        slot_count:
+          type: integer
+        content_locale:
+          type: string
+        do_not_record:
+          type: boolean
+        is_featured:
+          type: boolean
+        speakers:
+          type: array
+          items:
+            type: string
+        slots:
+          type: array
+          items:
+            type: integer
+
+    ReviewCreateRequest:
+      type: object
+      required:
+        - submission
+      properties:
+        submission:
+          type: string
+          minLength: 1
+          maxLength: 16
+          description: Submission code
+        text:
+          type: string
+          minLength: 0
+          maxLength: 10000
+          nullable: true
+        scores:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+
+    ReviewResponse:
+      type: object
+      required:
+        - id
+        - submission
+      properties:
+        id:
+          type: integer
+        submission:
+          type: string
+        text:
+          type: string
+          nullable: true
+        score:
+          type: number
+          nullable: true
+
+    ErrorDetail:
+      type: object
+      properties:
+        detail:
+          type: string
+
+paths:
+  /api/events/{event}/submissions/:
+    parameters:
+      - $ref: "#/components/parameters/EventSlug"
+    get:
+      summary: List Submissions
+      operationId: listSubmissions
+      parameters:
+        - name: state
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/SubmissionState"
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 200
+      responses:
+        "200":
+          description: Paginated list of submissions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  results:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/SubmissionResponse"
+        "401":
+          description: Invalid or missing token
+        "403":
+          description: Permission denied
+        "404":
+          description: Event not found
+    post:
+      summary: Create Submission
+      operationId: createSubmission
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmissionCreateRequest"
+      responses:
+        "201":
+          description: Submission created in submitted state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmissionResponse"
+        "400":
+          description: Validation error
+        "401":
+          description: Invalid or missing token
+        "403":
+          description: Permission denied (e.g. reviewer token)
+        "404":
+          description: Event not found
+
+  /api/events/{event}/submissions/{code}/:
+    parameters:
+      - $ref: "#/components/parameters/EventSlug"
+      - $ref: "#/components/parameters/SubmissionCode"
+    get:
+      summary: Retrieve Submission
+      operationId: retrieveSubmission
+      responses:
+        "200":
+          description: Submission details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmissionResponse"
+        "401":
+          description: Invalid token
+        "403":
+          description: Permission denied
+        "404":
+          description: Submission not found or invisible to caller
+    patch:
+      summary: Partial Update Submission
+      operationId: partialUpdateSubmission
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmissionPatchRequest"
+      responses:
+        "200":
+          description: Updated submission
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmissionResponse"
+        "400":
+          description: Validation error
+        "401":
+          description: Invalid token
+        "403":
+          description: Permission denied
+        "404":
+          description: Submission not found
+
+  /api/events/{event}/submissions/{code}/accept/:
+    parameters:
+      - $ref: "#/components/parameters/EventSlug"
+      - $ref: "#/components/parameters/SubmissionCode"
+    post:
+      summary: Accept Submission
+      operationId: acceptSubmission
+      responses:
+        "200":
+          description: Submission accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmissionResponse"
+        "400":
+          description: State change error
+        "401":
+          description: Invalid token
+        "403":
+          description: Permission denied (reviewer denied)
+        "404":
+          description: Submission not found
+
+  /api/events/{event}/submissions/{code}/reject/:
+    parameters:
+      - $ref: "#/components/parameters/EventSlug"
+      - $ref: "#/components/parameters/SubmissionCode"
+    post:
+      summary: Reject Submission
+      operationId: rejectSubmission
+      responses:
+        "200":
+          description: Submission rejected
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmissionResponse"
+        "400":
+          description: State change error
+        "401":
+          description: Invalid token
+        "403":
+          description: Permission denied
+        "404":
+          description: Submission not found
+
+  /api/events/{event}/submissions/{code}/confirm/:
+    parameters:
+      - $ref: "#/components/parameters/EventSlug"
+      - $ref: "#/components/parameters/SubmissionCode"
+    post:
+      summary: Confirm Submission
+      operationId: confirmSubmission
+      responses:
+        "200":
+          description: Submission confirmed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmissionResponse"
+        "400":
+          description: State change error
+        "401":
+          description: Invalid token
+        "403":
+          description: Permission denied
+        "404":
+          description: Submission not found
+
+  /api/events/{event}/submissions/{code}/cancel/:
+    parameters:
+      - $ref: "#/components/parameters/EventSlug"
+      - $ref: "#/components/parameters/SubmissionCode"
+    post:
+      summary: Cancel Submission
+      operationId: cancelSubmission
+      responses:
+        "200":
+          description: Submission canceled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmissionResponse"
+        "400":
+          description: State change error
+        "401":
+          description: Invalid token
+        "403":
+          description: Permission denied
+        "404":
+          description: Submission not found
+
+  /api/events/{event}/submissions/{code}/make-submitted/:
+    parameters:
+      - $ref: "#/components/parameters/EventSlug"
+      - $ref: "#/components/parameters/SubmissionCode"
+    post:
+      summary: Make Submission Submitted
+      operationId: makeSubmittedSubmission
+      responses:
+        "200":
+          description: Submission set to submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmissionResponse"
+        "400":
+          description: State change error
+        "401":
+          description: Invalid token
+        "403":
+          description: Permission denied
+        "404":
+          description: Submission not found
+
+  /api/events/{event}/reviews/:
+    parameters:
+      - $ref: "#/components/parameters/EventSlug"
+    get:
+      summary: List Reviews
+      operationId: listReviews
+      responses:
+        "200":
+          description: Paginated list of reviews
+        "401":
+          description: Invalid token
+        "403":
+          description: Permission denied
+        "404":
+          description: Event not found
+    post:
+      summary: Create Review
+      operationId: createReview
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewCreateRequest"
+      responses:
+        "201":
+          description: Review created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReviewResponse"
+        "400":
+          description: Validation error (e.g. duplicate review)
+        "401":
+          description: Invalid token
+        "403":
+          description: Permission denied
+        "404":
+          description: Event not found
