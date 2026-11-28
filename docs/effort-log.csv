@@ -1,0 +1,6 @@
+Date,Member,Roll_Number,Task_ID,Activity,Hours,Notes
+2026-11-26,Jehangir Ahmed,,T1.1,"Baseline setup, scripts, seed data, API gate check",4.0,Committed baseline-v1 (f5dd332a6)
+2026-11-28,Muhammad Abdul Wadood,24i-3055,T2.1,"Read pretalx source; authored requirements, business rules, state diagram, decision tables, test basis",3.0,Confirmed scope-proposal.md with Member 1
+2026-11-28,Muhammad Abdul Wadood,24i-3055,T2.2,"Authored api/openapi.yaml for submission & review workflows",1.5,Pending live server validation
+2026-11-28,Muhammad Abdul Wadood,24i-3055,T2.5,"Authored test-plan.md, estimation.csv, risk-register.csv, traceability.csv, week-1.md",2.5,Initial v1 planning baseline
+2026-11-29,Muhammad Abdul Wadood,24i-3055,T2.2/T2.3/T2.4,"Validated OpenAPI against live server, regenerated EP/BVA data, ran 106 API tests (106 passed) & wrote api-coverage/weaknesses",4.0,Generated reports/api/report.html and junit.xml

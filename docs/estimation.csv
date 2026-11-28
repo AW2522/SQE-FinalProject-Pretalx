@@ -1,0 +1,9 @@
+Area,Owner,Task,Optimistic_Hrs,Most_Likely_Hrs,Pessimistic_Hrs,PERT_Mean_Hrs,Actual_Hrs,Variance_Hrs
+Area 1: Static Analysis & Baseline,Member 1,Baseline setup + SonarQube + CFG complexity,6,8,12,8.33,,
+Area 1: White-box & Mutation & CI,Member 1,Unit tests (100% branch + MC/DC) + mutmut + GitHub Actions,14,18,24,18.33,,
+Area 2: Test Basis & OpenAPI,Member 2 (Wadood),T2.1 Requirements/Rules/Basis + T2.2 OpenAPI spec & live validation,5,7,10,7.17,,
+Area 2: Test Data Generator,Member 2 (Wadood),T2.3 EP + 3-point BVA generator + regeneration demo,4,6,9,6.17,,
+Area 2: API & Integration Suite,Member 2 (Wadood),T2.4 Full pytest API suite + coverage + weakness report,8,11,15,11.17,,
+Area 2: Test Management & Use Cases,Member 2 (Wadood),T2.5 Plan/Risk/Traceability/Reports + T2.6 UC-M2a & UC-M2b,7,9,13,9.33,,
+Area 3: E2E/Usability/Security/Perf,Member 3,Playwright framework + Lighthouse/axe + ZAP/pip-audit + k6 + RCA,16,20,28,20.67,,
+TOTAL,Team,All project activities,60,79,111,81.17,,
