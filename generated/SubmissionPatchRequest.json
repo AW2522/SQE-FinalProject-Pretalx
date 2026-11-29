@@ -1,0 +1,395 @@
+{
+  "schema": "SubmissionPatchRequest",
+  "required_fields": [],
+  "valid_baseline": {},
+  "total_cases": 43,
+  "cases": [
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "title",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_optional_omitted",
+      "omit": true,
+      "value": null,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "title",
+      "technique": "EP",
+      "class_or_boundary": "ep_invalid_null",
+      "omit": false,
+      "value": null,
+      "expected_outcome": "reject"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "title",
+      "technique": "BVA",
+      "class_or_boundary": "bva_below_minLength_1",
+      "omit": false,
+      "value": "",
+      "expected_outcome": "reject"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "title",
+      "technique": "BVA",
+      "class_or_boundary": "bva_at_minLength_1",
+      "omit": false,
+      "value": "x",
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "title",
+      "technique": "BVA",
+      "class_or_boundary": "bva_above_minLength_1",
+      "omit": false,
+      "value": "xx",
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "title",
+      "technique": "BVA",
+      "class_or_boundary": "bva_below_maxLength_1000",
+      "omit": false,
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "title",
+      "technique": "BVA",
+      "class_or_boundary": "bva_at_maxLength_1000",
+      "omit": false,
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "title",
+      "technique": "BVA",
+      "class_or_boundary": "bva_above_maxLength_1000",
+      "omit": false,
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "expected_outcome": "reject"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "abstract",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_optional_omitted",
+      "omit": true,
+      "value": null,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "abstract",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_null",
+      "omit": false,
+      "value": null,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "abstract",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_nonempty_string",
+      "omit": false,
+      "value": "valid text",
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "abstract",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_empty_string",
+      "omit": false,
+      "value": "",
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "description",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_optional_omitted",
+      "omit": true,
+      "value": null,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "description",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_null",
+      "omit": false,
+      "value": null,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "description",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_nonempty_string",
+      "omit": false,
+      "value": "valid text",
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "description",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_empty_string",
+      "omit": false,
+      "value": "",
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "duration",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_optional_omitted",
+      "omit": true,
+      "value": null,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "duration",
+      "technique": "EP",
+      "class_or_boundary": "ep_invalid_null",
+      "omit": false,
+      "value": null,
+      "expected_outcome": "reject"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "duration",
+      "technique": "BVA",
+      "class_or_boundary": "bva_below_minimum_0",
+      "omit": false,
+      "value": -1,
+      "expected_outcome": "reject"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "duration",
+      "technique": "BVA",
+      "class_or_boundary": "bva_at_minimum_0",
+      "omit": false,
+      "value": 0,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "duration",
+      "technique": "BVA",
+      "class_or_boundary": "bva_above_minimum_0",
+      "omit": false,
+      "value": 1,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "duration",
+      "technique": "EP",
+      "class_or_boundary": "ep_invalid_type_string",
+      "omit": false,
+      "value": "not-an-integer",
+      "expected_outcome": "reject"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "slot_count",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_optional_omitted",
+      "omit": true,
+      "value": null,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "slot_count",
+      "technique": "EP",
+      "class_or_boundary": "ep_invalid_null",
+      "omit": false,
+      "value": null,
+      "expected_outcome": "reject"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "slot_count",
+      "technique": "BVA",
+      "class_or_boundary": "bva_below_minimum_1",
+      "omit": false,
+      "value": 0,
+      "expected_outcome": "reject"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "slot_count",
+      "technique": "BVA",
+      "class_or_boundary": "bva_at_minimum_1",
+      "omit": false,
+      "value": 1,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "slot_count",
+      "technique": "BVA",
+      "class_or_boundary": "bva_at_maximum_1",
+      "omit": false,
+      "value": 1,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "slot_count",
+      "technique": "BVA",
+      "class_or_boundary": "bva_above_maximum_1",
+      "omit": false,
+      "value": 2,
+      "expected_outcome": "reject"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "slot_count",
+      "technique": "EP",
+      "class_or_boundary": "ep_invalid_type_string",
+      "omit": false,
+      "value": "not-an-integer",
+      "expected_outcome": "reject"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "pending_state",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_optional_omitted",
+      "omit": true,
+      "value": null,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "pending_state",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_null",
+      "omit": false,
+      "value": null,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "pending_state",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_enum_accepted",
+      "omit": false,
+      "value": "accepted",
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "pending_state",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_enum_confirmed",
+      "omit": false,
+      "value": "confirmed",
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "pending_state",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_enum_rejected",
+      "omit": false,
+      "value": "rejected",
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "pending_state",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_enum_canceled",
+      "omit": false,
+      "value": "canceled",
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "pending_state",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_enum_withdrawn",
+      "omit": false,
+      "value": "withdrawn",
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "pending_state",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_enum_draft",
+      "omit": false,
+      "value": "draft",
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "pending_state",
+      "technique": "EP",
+      "class_or_boundary": "ep_invalid_enum",
+      "omit": false,
+      "value": "__INVALID_ENUM__",
+      "expected_outcome": "reject"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "is_featured",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_optional_omitted",
+      "omit": true,
+      "value": null,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "is_featured",
+      "technique": "EP",
+      "class_or_boundary": "ep_invalid_null",
+      "omit": false,
+      "value": null,
+      "expected_outcome": "reject"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "is_featured",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_true",
+      "omit": false,
+      "value": true,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "is_featured",
+      "technique": "EP",
+      "class_or_boundary": "ep_valid_false",
+      "omit": false,
+      "value": false,
+      "expected_outcome": "accept"
+    },
+    {
+      "schema": "SubmissionPatchRequest",
+      "field": "is_featured",
+      "technique": "EP",
+      "class_or_boundary": "ep_invalid_type_string",
+      "omit": false,
+      "value": "not-a-boolean",
+      "expected_outcome": "reject"
+    }
+  ]
+}

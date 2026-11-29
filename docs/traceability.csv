@@ -1,0 +1,11 @@
+Requirement_ID,Workflow,Business_Rule_ID,Unit_Test_IDs,API_Test_IDs,E2E_Test_IDs,Defect_IDs,Coverage_Status
+REQ-01,Workflow 1,BR-02,UT-CFP-01..04,test_create_submission_generated_ep_bva[title::bva_at_minLength_1::accept],UC-M2a-MAIN,None,API Covered (100% - Passed)
+REQ-02,Workflow 1,BR-01,UT-MODEL-TITLE-01..06,test_create_submission_generated_ep_bva[title::*],UC-M2a-EXC1,WKN-API-03,API Covered (100% - Passed)
+REQ-03,Workflow 1,BR-01,UT-MODEL-SLOT-01..03,test_create_submission_generated_ep_bva[slot_count::*;duration::*;submission_type::*],UC-M2a-EXC2,WKN-API-03,API Covered (100% - Passed)
+REQ-04,Workflow 1,BR-03,UT-RULES-WITHDRAW-01..03,test_patch_submission_generated_ep_bva[*],UC-M2a-ALT1..2,None,API Covered (100% - Passed)
+REQ-05,Workflow 2,BR-02,UT-RULES-REVIEW-01..05,test_reviews_list_and_duplicate_review_rejection,UC-M2b-MAIN,None,API Covered (100% - Passed)
+REQ-06,Workflow 2,BR-03,UT-DOM-STATE-01..08,test_allowed_state_transitions_and_readback;test_is_featured_cleared_on_reject_and_cancel,UC-M2b-ALT1..2,WKN-API-01,API Covered (100% - Passed)
+REQ-07,Workflow 2,BR-04,UT-PERM-ROLE-01..06,test_state_change_role_permission_matrix[*],UC-M2b-EXC1..2,WKN-API-02,API Covered (100% - Passed)
+REQ-08,Workflow 2,BR-03,UT-DOM-NOOP-01..03,test_repeated_state_change_is_idempotent_no_duplicate,UC-M2b-ALT2,None,API Covered (100% - Passed)
+REQ-09,Cross-Workflow,BR-03,UT-DOM-SLOTS-01..03,test_cross_workflow_submission_to_accept_and_reject_slots,UC-M2b-POSTCOND,None,API Covered (100% - Passed)
+SUMMARY,All,BR-01..04,Member 1 Unit Suite,106 API Tests Passed (0 Failed),Member 3 E2E (Pending),4 API Weaknesses Logged,9/9 Requirements API Covered (100%)
