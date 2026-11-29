@@ -91,7 +91,7 @@ with scopes_disabled():
 
     # Configure an active assignment-only review phase for deterministic
     # reviewer allow/deny tests in a clean CI database.
-    review_phase = event.review_phases.order_by("start").first()
+    review_phase = event.review_phases.filter(can_review=True).first()
     review_phase.start = now() - dt.timedelta(days=1)
     review_phase.end = now() + dt.timedelta(days=30)
     review_phase.is_active = True
