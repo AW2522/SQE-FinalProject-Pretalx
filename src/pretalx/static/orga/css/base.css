@@ -1292,3 +1292,31 @@ dialog#command-palette {
 #event-pill .event-pill-hint {
   color: #5f6b76;
 }
+
+
+/* SQE accessibility follow-up: contrast fixes for the organiser review UI. */
+.event-pill-meta,
+.event-pill-hint,
+#sidebar-toggle-collapse-label,
+.col-form-label .optional,
+.palette-section-label,
+.palette-row-meta,
+.palette-row-icon,
+.palette-row-hint,
+.palette-footer {
+  color: #4b5661;
+}
+
+.sidebar-notification {
+  background: #7a3e00;
+  color: #ffffff;
+}
+
+#user-menu summary {
+  color: var(--color-text) !important;
+}
+
+/* Choices owns listbox semantics; do not force an invalid textbox role. */
+.choices__input--cloned[role="textbox"] {
+  /* The JavaScript initializer removes the invalid explicit role. */
+}
