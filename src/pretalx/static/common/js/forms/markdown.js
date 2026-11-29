@@ -55,31 +55,25 @@ const initMarkdown = (element) => {
     // Activate tabs
     const updateTabPanels = (ev) => {
         const selectedTab = ev.target
-            .closest("[role=tablist]")
-            .querySelector("input[role=tab]:checked")
+            .closest("[role=radiogroup]")
+            .querySelector("input[type=radio]:checked")
         if (!selectedTab) return
         const selectedPanel = document.getElementById(
             selectedTab.getAttribute("aria-controls"),
         )
         if (!selectedPanel) return
-        selectedTab.parentElement
-            .querySelectorAll(`[role=tab][aria-selected=true]`)
-            .forEach((element) => {
-                element.setAttribute("aria-selected", "false")
-            })
         selectedPanel.parentElement
             .querySelectorAll(".markdown-tabpanel[aria-hidden=false]")
             .forEach((element) => {
                 element.setAttribute("aria-hidden", "true")
             })
-        selectedTab.setAttribute("aria-selected", "true")
         selectedPanel.setAttribute("aria-hidden", "false")
         const tb = ev.target
             .closest(".markdown-wrapper")
             ?.querySelector("markdown-toolbar")
         if (tb) tb.hidden = selectedPanel.classList.contains("markdown-preview")
     }
-    element.querySelectorAll("input[role=tab]").forEach((tab) => {
+    element.querySelectorAll("input[type=radio][aria-controls]").forEach((tab) => {
         tab.addEventListener("change", updateTabPanels)
     })
 
@@ -128,7 +122,7 @@ const initMarkdown = (element) => {
     element.addEventListener("keydown", (e) => {
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "p") {
             e.preventDefault()
-            const unchecked = element.querySelector("input[role=tab]:not(:checked)")
+            const unchecked = element.querySelector("input[type=radio][aria-controls]:not(:checked)")
             if (unchecked) {
                 unchecked.checked = true
                 unchecked.dispatchEvent(new Event("change", { bubbles: true }))

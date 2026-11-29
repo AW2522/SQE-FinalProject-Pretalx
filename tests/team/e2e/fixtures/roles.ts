@@ -1,4 +1,3 @@
-
 import { test as base, expect, Page } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 
@@ -31,7 +30,9 @@ async function loginAs(
 
 export const test = base.extend<RoleFixtures>({
   speakerPage: async ({ browser }, use) => {
-    const page = await browser.newPage();
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
     try {
       await loginAs(
         page,
@@ -42,12 +43,14 @@ export const test = base.extend<RoleFixtures>({
       );
       await use(page);
     } finally {
-      await page.close();
+      await context.close();
     }
   },
 
   organiserPage: async ({ browser }, use) => {
-    const page = await browser.newPage();
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
     try {
       await loginAs(
         page,
@@ -58,12 +61,14 @@ export const test = base.extend<RoleFixtures>({
       );
       await use(page);
     } finally {
-      await page.close();
+      await context.close();
     }
   },
 
   reviewerPage: async ({ browser }, use) => {
-    const page = await browser.newPage();
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
     try {
       await loginAs(
         page,
@@ -74,12 +79,14 @@ export const test = base.extend<RoleFixtures>({
       );
       await use(page);
     } finally {
-      await page.close();
+      await context.close();
     }
   },
 
   adminPage: async ({ browser }, use) => {
-    const page = await browser.newPage();
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
     try {
       await loginAs(
         page,
@@ -90,7 +97,7 @@ export const test = base.extend<RoleFixtures>({
       );
       await use(page);
     } finally {
-      await page.close();
+      await context.close();
     }
   },
 });
