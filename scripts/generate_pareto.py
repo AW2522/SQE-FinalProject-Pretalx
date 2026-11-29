@@ -42,7 +42,11 @@ def main() -> None:
                 "category": category,
                 "count": count,
                 "percentage": round(count / total * 100, 2) if total else 0,
-                "cumulative_percentage": (round(cumulative / total * 100, 2) if total else 0),
+                "cumulative_percentage": (
+                    round(cumulative / total * 100, 2)
+                    if total
+                    else 0
+                ),
             }
         )
 
