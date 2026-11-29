@@ -38,6 +38,10 @@ Run: python scripts/generate_pareto.py
 
 The script writes reports/defects/pareto.csv and reports/defects/pareto.svg. An empty register produces an explicit no-data report rather than invented values.
 
+### Current Pareto snapshot
+
+The three open evidence-backed records currently span three categories: State machine (1; 33.33%), Authentication (1; 33.33%), and Input validation (1; 33.33%). The cumulative percentages are 33.33%, 66.67%, and 100.00%. This is a small initial sample, not a stable trend. The generated snapshot is stored in `reports/defects/pareto.csv` and `reports/defects/pareto.svg`; regenerate it after triage changes.
+
 ## 7. Current evidence status
 Member 2's original-team branch `wadood-member2-deliverables` contains `docs/api-gate-check.md`, `docs/api-weaknesses.md`, `docs/requirements.md`, and `docs/risk-register.csv`. The evidence-backed API weaknesses have been transferred into the Member 3 register:
 - WKN-API-01 → REQ-06 / PR-02 (High defect severity; Critical project risk).
