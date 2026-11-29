@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="10" time="239.741" timestamp="2026-11-29T18:21:38.643707+05:00" hostname="DESKTOP-6ITFMQB"><testcase classname="test_uc_m2a" name="test_speaker_edit_title_and_abstract[chromium]" time="63.237"><failure message="playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 15000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;input[name='title']&quot;).first to be visible">tests/team/e2e/test_uc_m2a.py:83: in test_speaker_edit_title_and_abstract
+    title_input.wait_for(state="visible", timeout=15000)
+.venv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:13663: in wait_for
+    self._sync(
+.venv/lib/python3.13/site-packages/playwright/_impl/locator.py:943: in wait_for
+    await self._frame._channel.waitForSelector(
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 15000ms exceeded.
+E   Call log:
+E     - waiting for locator("input[name='title']").first to be visible</failure></testcase><testcase classname="test_uc_m2a" name="test_speaker_withdraw_submitted_proposal[chromium]" time="17.761"><failure message="playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 10000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;button[type='submit'], input[type='submit']&quot;).first to be visible">tests/team/e2e/test_uc_m2a.py:132: in test_speaker_withdraw_submitted_proposal
+    confirm_btn.wait_for(state="visible", timeout=10000)
+.venv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:13663: in wait_for
+    self._sync(
+.venv/lib/python3.13/site-packages/playwright/_impl/locator.py:943: in wait_for
+    await self._frame._channel.waitForSelector(
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("button[type='submit'], input[type='submit']").first to be visible</failure></testcase><testcase classname="test_uc_m2a" name="test_speaker_withdraw_accepted_proposal[chromium]" time="18.317"><failure message="playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 10000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;button[type='submit'], input[type='submit']&quot;).first to be visible">tests/team/e2e/test_uc_m2a.py:171: in test_speaker_withdraw_accepted_proposal
+    confirm_btn.wait_for(state="visible", timeout=10000)
+.venv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:13663: in wait_for
+    self._sync(
+.venv/lib/python3.13/site-packages/playwright/_impl/locator.py:943: in wait_for
+    await self._frame._channel.waitForSelector(
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("button[type='submit'], input[type='submit']").first to be visible</failure></testcase><testcase classname="test_uc_m2a" name="test_speaker_edit_empty_title_shows_error[chromium]" time="22.434"><failure message="playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 15000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;input[name='title']&quot;).first to be visible">tests/team/e2e/test_uc_m2a.py:206: in test_speaker_edit_empty_title_shows_error
+    title_input.wait_for(state="visible", timeout=15000)
+.venv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:13663: in wait_for
+    self._sync(
+.venv/lib/python3.13/site-packages/playwright/_impl/locator.py:943: in wait_for
+    await self._frame._channel.waitForSelector(
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 15000ms exceeded.
+E   Call log:
+E     - waiting for locator("input[name='title']").first to be visible</failure></testcase><testcase classname="test_uc_m2a" name="test_withdraw_option_absent_for_rejected[chromium]" time="7.507" /><testcase classname="test_uc_m2b" name="test_organiser_accepts_submission[chromium]" time="25.434"><failure message="playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 10000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;button[type='submit'], input[type='submit'], button:has-text('Accept'), button:has-text('Confirm'), button:has-text('Yes')&quot;).first to be visible">tests/team/e2e/test_uc_m2b.py:98: in test_organiser_accepts_submission
+    _click_state_action(page, "accepted", "accept")
+tests/team/e2e/test_uc_m2b.py:75: in _click_state_action
+    confirm_btn.wait_for(state="visible", timeout=10000)
+.venv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:13663: in wait_for
+    self._sync(
+.venv/lib/python3.13/site-packages/playwright/_impl/locator.py:943: in wait_for
+    await self._frame._channel.waitForSelector(
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("button[type='submit'], input[type='submit'], button:has-text('Accept'), button:has-text('Confirm'), button:has-text('Yes')").first to be visible</failure></testcase><testcase classname="test_uc_m2b" name="test_organiser_rejects_submission[chromium]" time="25.533"><failure message="playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 10000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;button[type='submit'], input[type='submit'], button:has-text('Reject'), button:has-text('Confirm'), button:has-text('Yes')&quot;).first to be visible">tests/team/e2e/test_uc_m2b.py:135: in test_organiser_rejects_submission
+    _click_state_action(page, "rejected", "reject")
+tests/team/e2e/test_uc_m2b.py:75: in _click_state_action
+    confirm_btn.wait_for(state="visible", timeout=10000)
+.venv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:13663: in wait_for
+    self._sync(
+.venv/lib/python3.13/site-packages/playwright/_impl/locator.py:943: in wait_for
+    await self._frame._channel.waitForSelector(
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("button[type='submit'], input[type='submit'], button:has-text('Reject'), button:has-text('Confirm'), button:has-text('Yes')").first to be visible</failure></testcase><testcase classname="test_uc_m2b" name="test_organiser_accepts_then_rejects[chromium]" time="26.297"><failure message="playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 10000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;button[type='submit'], input[type='submit'], button:has-text('Reject'), button:has-text('Confirm'), button:has-text('Yes')&quot;).first to be visible">tests/team/e2e/test_uc_m2b.py:175: in test_organiser_accepts_then_rejects
+    _click_state_action(page, "rejected", "reject")
+tests/team/e2e/test_uc_m2b.py:75: in _click_state_action
+    confirm_btn.wait_for(state="visible", timeout=10000)
+.venv/lib/python3.13/site-packages/playwright/sync_api/_generated.py:13663: in wait_for
+    self._sync(
+.venv/lib/python3.13/site-packages/playwright/_impl/locator.py:943: in wait_for
+    await self._frame._channel.waitForSelector(
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.13/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for locator("button[type='submit'], input[type='submit'], button:has-text('Reject'), button:has-text('Confirm'), button:has-text('Yes')").first to be visible</failure></testcase><testcase classname="test_uc_m2b" name="test_reviewer_cannot_change_state[chromium]" time="12.927" /><testcase classname="test_uc_m2b" name="test_unauthenticated_redirected_to_login[chromium]" time="2.611" /></testsuite></testsuites>
