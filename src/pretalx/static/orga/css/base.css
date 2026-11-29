@@ -1304,10 +1304,15 @@ dialog#command-palette {
 .palette-row-icon,
 .palette-row-hint,
 .palette-footer {
-  color: #4b5661;
+  color: #4b5661 !important;
 }
 
-.sidebar-notification {
+nav.navbar #event-pill .event-pill-meta,
+nav.navbar #event-pill .event-pill-hint {
+  color: #4b5661 !important;
+}
+
+aside.sidebar .sidebar-notification {
   background: #7a3e00;
   color: #ffffff;
 }
