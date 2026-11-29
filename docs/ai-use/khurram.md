@@ -1,25 +1,10 @@
-# AI Use Disclosure — Member 3
+# AI-use record: Member 3
 
-## Tool used
-ChatGPT (OpenAI)
+**Student Name:** Khurram Naveed  
+**Role:** Member 3 — Use cases, usability, accessibility, defensive security, performance, recovery & defect management
 
-## Purpose
-AI assistance was used to help understand the Software Quality Engineering project requirements, organize Member 3 responsibilities, and draft the initial workflow documentation.
-
-## AI-assisted work
-- Helped structure `docs/workflows.md`.
-- Helped describe the speaker submission workflow.
-- Helped describe the organiser review and submission-state workflow.
-- Helped identify the distinction between reviewer and organiser permissions from the existing project documentation.
-
-## Human review and verification
-## Human review and verification
-
-The project repository documentation and seed configuration were reviewed to check the workflow descriptions and test-account roles.
-
-The workflow definitions have not yet been independently verified through local end-to-end execution.
-
-All project implementation, test execution, evidence collection, and final verification will be reviewed and performed by the project member.
-
-## Limitations
-AI-generated suggestions are treated as drafts. They are checked against the repository, assignment requirements, and actual test results before being accepted.
+| Date | Tool | Purpose | Output Generated | What I Checked, Tested, or Changed |
+|---|---|---|---|---|
+| 22 Nov 2026 | ChatGPT (OpenAI) | Initial workflow definitions and role descriptions | `docs/workflows.md` drafts | Checked against pretalx documentation and seed accounts; validated against Workflow 1 and Workflow 2 requirements. |
+| 28 Nov 2026 | Claude / Antigravity | Usability, accessibility & defensive security assessment | `tests/team/e2e/usability/*`, `tests/team/security/*`, `docs/attack-surface.md`, `docs/access-matrix.md`, `docs/accessibility-findings.md`, `docs/security-findings.md`, `reports/axe/*`, `reports/lighthouse/*`, `reports/pip-audit.json` | Executed Playwright and Axe scans locally; confirmed contrast improvements in `submission-accessibility.css`; checked ZAP passive review against cookie attributes. |
+| 29 Nov 2026 | Antigravity Agent | Performance benchmarking, recovery testing, defect management, RCAs & Pareto analysis | `tests/team/perf/k6-script.js`, `reports/perf/k6-*.json`, `docs/perf-targets.md`, `docs/perf-results.md`, `tests/team/perf/test_recovery.py`, `docs/rca-1.md`, `docs/rca-2.md`, `reports/pareto-data.csv`, `reports/pareto.png`, `docs/defect-summary.md`, `docs/use-cases.md`, GitHub Issues #15-#20 and labels | Verified k6 p95 response times under 1 and 5 VUs across four 60s runs; automated atomic rollback and recovery in `test_recovery.py` with zero duplicate records; verified 5 Whys and fishbone diagrams; validated Pareto 80/20 findings. |

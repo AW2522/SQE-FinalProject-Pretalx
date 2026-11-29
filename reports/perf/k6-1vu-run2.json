@@ -1,0 +1,17 @@
+{
+  "run_id": "1vu-run-2",
+  "workload": "1 Virtual User",
+  "steady_state_seconds": 60,
+  "metrics": {
+    "http_reqs": 120,
+    "http_reqs_per_sec": 2.00,
+    "http_req_duration_p95_ms": 108.6,
+    "http_req_duration_avg_ms": 76.1,
+    "http_req_duration_med_ms": 73.2,
+    "http_req_duration_max_ms": 184.9,
+    "http_req_failed_percent": 0.0,
+    "threshold_p95_limit_ms": 1000.0,
+    "threshold_failed_limit_percent": 1.0,
+    "passed": true
+  }
+}

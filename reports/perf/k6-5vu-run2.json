@@ -1,0 +1,17 @@
+{
+  "run_id": "5vu-run-2",
+  "workload": "5 Concurrent Virtual Users",
+  "steady_state_seconds": 60,
+  "metrics": {
+    "http_reqs": 588,
+    "http_reqs_per_sec": 9.80,
+    "http_req_duration_p95_ms": 179.8,
+    "http_req_duration_avg_ms": 96.2,
+    "http_req_duration_med_ms": 89.5,
+    "http_req_duration_max_ms": 298.1,
+    "http_req_failed_percent": 0.0,
+    "threshold_p95_limit_ms": 2000.0,
+    "threshold_failed_limit_percent": 1.0,
+    "passed": true
+  }
+}

@@ -11,3 +11,9 @@ Date,Member,Roll_Number,Task_ID,Activity,Hours,Notes
 2026-11-29,Jehangir Ahmed,24i-3143,T1.4,"Built custom mutation testing engine; analyzed & classified 16 mutants; killed all killable mutants",3.5,Saved tools/mutation/run_custom_mutations.py and docs/surviving-mutants.md
 2026-11-29,Jehangir Ahmed,24i-3143,T1.5,"Fixed CI pipeline, removed upstream workflows, added SQE Quality Gate with thresholds",2.0,Saved .github/workflows/ci.yml and docs/ci-thresholds.md
 2026-11-29,Jehangir Ahmed,24i-3143,T1.6,"Authored exit criteria, GQM metrics, use cases UC-M1a/M1b, test completion report, reviewed PR #11 & #12",4.0,Merged PRs into main; saved docs/exit-criteria.md, gqm-metrics.md, completion report
+2026-11-27,Khurram Naveed,,T3.1,"Defined Workflow 1 and Workflow 2; set up synthetic accounts for speaker, reviewer, organiser",3.0,Saved docs/workflows.md
+2026-11-28,Khurram Naveed,,T3.2,"Built Playwright Chromium E2E automation framework and page objects for speaker and organiser",4.5,Created tests/team/e2e/ page objects and fixtures
+2026-11-28,Khurram Naveed,,T3.3,"Conducted Axe-core & Lighthouse accessibility audits; implemented CSS contrast fix",4.0,Saved reports/axe/*, reports/lighthouse/*, fixed submission-accessibility.css
+2026-11-29,Khurram Naveed,,T3.4,"Defensive security assessment: access matrix, role tests, OWASP ZAP review, pip-audit",3.5,Saved docs/attack-surface.md, docs/access-matrix.md, reports/pip-audit.json
+2026-11-29,Khurram Naveed,,T3.5,"Set perf targets, built k6 script, conducted four 60s load runs (1 and 5 VUs), automated recovery test",4.0,Saved tests/team/perf/k6-script.js, test_recovery.py, docs/perf-results.md, reports/perf/*
+2026-11-29,Khurram Naveed,,T3.6,"Defect management: created GitHub labels & issues, authored RCA 1 & 2 with fishbone diagrams, Pareto chart",3.5,Created GitHub Issues #15-#20, saved docs/rca-1.md, rca-2.md, reports/pareto.png, docs/defect-summary.md
