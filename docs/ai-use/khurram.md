@@ -1,6 +1,7 @@
 # AI-use record: Member 3
 
 **Student Name:** Khurram Naveed  
+**Roll Number:** 24i-3186  
 **Role:** Member 3 — Use cases, usability, accessibility, defensive security, performance, recovery & defect management
 
 | Date | Tool | Purpose | Output Generated | What I Checked, Tested, or Changed |
