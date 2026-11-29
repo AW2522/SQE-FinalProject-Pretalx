@@ -12,22 +12,26 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
     >
         <div class="markdown-nav" role="radiogroup" id="nav-tab-{{ widget.name }}">
             <input
-
                 type="radio"
                 id="tab-markdown-{{ widget.name }}-text"
                 name="markdown-nav-{{ widget.name }}"
                 aria-controls="tabpanel-markdown-{{ widget.name }}-text"
                 checked
             >
-            <label id="label-markdown-{{ widget.name }}-text" for="tab-markdown-{{ widget.name }}-text">{% translate "Text" %}</label>
+            <label
+                id="label-markdown-{{ widget.name }}-text"
+                for="tab-markdown-{{ widget.name }}-text"
+            >{% translate "Text" %}</label>
             <input
-
                 type="radio"
                 id="tab-markdown-{{ widget.name }}-preview"
                 name="markdown-nav-{{ widget.name }}"
                 aria-controls="tabpanel-markdown-{{ widget.name }}-preview"
             >
-            <label id="label-markdown-{{ widget.name }}-preview" for="tab-markdown-{{ widget.name }}-preview">{% translate "Preview" %}</label>
+            <label
+                id="label-markdown-{{ widget.name }}-preview"
+                for="tab-markdown-{{ widget.name }}-preview"
+            >{% translate "Preview" %}</label>
         </div>
         <markdown-toolbar for="{{ widget.attrs.id }}" class="markdown-toolbar">
             <md-bold aria-label="{% translate 'Bold' %}"><i class="fa fa-bold" aria-hidden="true"></i></md-bold>
