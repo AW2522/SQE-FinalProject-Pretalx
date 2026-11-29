@@ -177,7 +177,8 @@ const initSpeakerSearch = (select) => {
         maxItemText: "",
         callbackOnInit: function () {
             searchInput = this.input?.element || null
-            if (searchInput?.type === "search") searchInput.setAttribute("role", "searchbox")
+            if (searchInput?.type === "search")
+                searchInput.setAttribute("role", "searchbox")
         },
         callbackOnCreateTemplates: () => ({
             choice: (...args) => {
@@ -212,7 +213,6 @@ const initSpeakerSearch = (select) => {
             },
         }),
     })
-
 
     const serializeEntry = (item) => {
         const entry = {
