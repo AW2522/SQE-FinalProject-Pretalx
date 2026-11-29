@@ -51,6 +51,7 @@ const initSpeakerSearch = (select) => {
 
     if (nameWrapper) nameWrapper.classList.add("d-none")
 
+    let searchInput = null
     let selectedProps = null
     let currentMode = null
 
@@ -175,8 +176,8 @@ const initSpeakerSearch = (select) => {
         removeItemIconText: "×",
         maxItemText: "",
         callbackOnInit: function () {
-            const input = this.input?.element
-            if (input?.type === "search") input.setAttribute("role", "searchbox")
+            searchInput = this.input?.element || null
+            if (searchInput?.type === "search") searchInput.setAttribute("role", "searchbox")
         },
         callbackOnCreateTemplates: () => ({
             choice: (...args) => {
