@@ -14,6 +14,7 @@ from pretalx.event.domain.event import initialise_event
 from pretalx.event.models import Event, Organiser, Team
 from pretalx.person.enums import EmailVerificationState
 from pretalx.person.models import User
+from pretalx.submission.models import Submission, SubmissionStates
 
 PASSWORD = "SqeTest-2026!"
 ACCOUNTS = {
@@ -88,6 +89,44 @@ with scopes_disabled():
     )
     review_team.members.add(reviewer_user)
 
-print("Seeded event 'sqe-conf' with accounts:")  # noqa: T201 -- Seed command reports the generated test accounts.
+    # Configure an active assignment-only review phase for deterministic
+    # reviewer allow/deny tests in a clean CI database.
+    review_phase = event.review_phases.order_by("start").first()
+    review_phase.start = now() - dt.timedelta(days=1)
+    review_phase.end = now() + dt.timedelta(days=30)
+    review_phase.is_active = True
+    review_phase.proposal_visibility = "assigned"
+    review_phase.save()
+
+    # Stable synthetic proposals: one assigned to the reviewer and one not.
+    speaker_profile = speaker_user.get_speaker(event)
+    default_type = event.cfp.default_type
+    assigned_submission, _ = Submission.all_objects.get_or_create(
+        code="AZQBYH",
+        defaults={
+            "event": event,
+            "title": "Assigned reviewer access test",
+            "submission_type": default_type,
+            "state": SubmissionStates.SUBMITTED,
+            "abstract": "Synthetic proposal assigned to the reviewer.",
+        },
+    )
+    assigned_submission.speakers.add(speaker_profile)
+    assigned_submission.assigned_reviewers.add(reviewer_user)
+
+    unassigned_submission, _ = Submission.all_objects.get_or_create(
+        code="UNASGN",
+        defaults={
+            "event": event,
+            "title": "Unassigned reviewer access test",
+            "submission_type": default_type,
+            "state": SubmissionStates.SUBMITTED,
+            "abstract": "Synthetic proposal not assigned to the reviewer.",
+        },
+    )
+    unassigned_submission.speakers.add(speaker_profile)
+    unassigned_submission.assigned_reviewers.remove(reviewer_user)
+
+print("Seeded event 'sqe-conf' with accounts and reviewer test proposals:")  # noqa: T201 -- Seed command reports the generated test accounts.
 for role, (email, _name) in ACCOUNTS.items():
     print(f"  {role:10s} {email}")  # noqa: T201 -- Seed command reports the generated test accounts.
