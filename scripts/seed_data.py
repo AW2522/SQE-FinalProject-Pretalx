@@ -90,4 +90,4 @@ with scopes_disabled():
 
 print("Seeded event 'sqe-conf' with accounts:")  # noqa: T201 -- Seed command reports the generated test accounts.
 for role, (email, _name) in ACCOUNTS.items():
-    print(f"  {role:10s} {email}  password: {PASSWORD}")  # noqa: T201 -- Seed command reports the generated test accounts.
+    print(f"  {role:10s} {email}")  # noqa: T201 -- Seed command reports the generated test accounts.
