@@ -31,7 +31,7 @@ Five access-control decisions are now covered by the Playwright security suite; 
 | SEC-04 | Authorised reviewer can access assigned proposal review | HTTP 200 and review control visible | Earlier run passed; deterministic seed added |
 | SEC-05 | Reviewer cannot access an unassigned proposal during assignment-only phase | HTTP 403 or 404 | Test added; execution pending |
 
-All four tests passed in the security Playwright test run.
+The earlier recorded run passed SEC-01 through SEC-04. SEC-05 was added afterward and remains pending a fresh CI execution.
 
 ## 4. Source-Code Permission Controls
 
@@ -94,7 +94,7 @@ access-permission checks.
 
 ## 7. Assessment Summary
 
-Four Playwright access-control tests passed.
+Four Playwright access-control tests passed in the earlier run; SEC-05 is implemented but not yet executed.
 
 The source-code review identified additional controls for API
 authentication, event restrictions, reviewer assignments, and
