@@ -24,7 +24,7 @@ The assessment focuses on authentication, authorisation, API access, session con
 
 ### SEC-F01 — Session Cookie Secure Attribute
 
-**Risk ID:** RISK-ID-PENDING (obtain from Member 2)
+**Risk linkage:** PR-07 (security assurance context; this local cookie observation is not itself the API information-leak finding).
 
 **Component:** Django session configuration
 
@@ -46,7 +46,7 @@ The assessment focuses on authentication, authorisation, API access, session con
 
 ### SEC-F02 — API Upload Authentication
 
-**Risk ID:** RISK-ID-PENDING (obtain from Member 2)
+**Risk linkage:** PR-01 (role/authorization control).
 
 **Component:** POST /api/upload/
 
@@ -62,7 +62,7 @@ The assessment focuses on authentication, authorisation, API access, session con
 
 ### SEC-F03 — Speaker Access to Organiser Submission Management
 
-**Risk ID:** RISK-ID-PENDING (obtain from Member 2)
+**Risk linkage:** PR-01 (role/authorization control).
 
 **Component:** Organiser submission-management route
 
@@ -74,7 +74,7 @@ The assessment focuses on authentication, authorisation, API access, session con
 
 ### SEC-F04 — Organiser Access to Submission Management
 
-**Risk ID:** RISK-ID-PENDING (obtain from Member 2)
+**Risk linkage:** PR-01 (role/authorization control).
 
 **Component:** Organiser submission-management route
 
@@ -86,7 +86,7 @@ The assessment focuses on authentication, authorisation, API access, session con
 
 ### SEC-F05 — Reviewer Access to Assigned Proposal
 
-**Risk ID:** RISK-ID-PENDING (obtain from Member 2)
+**Risk linkage:** PR-01 (reviewer authorization and assignment boundaries).
 
 **Component:** Reviewer proposal review page
 
@@ -102,7 +102,7 @@ The assessment focuses on authentication, authorisation, API access, session con
 
 ### SEC-F06 — Python Dependency Audit
 
-**Risk ID:** RISK-ID-PENDING (obtain from Member 2)
+**Risk linkage:** No dedicated dependency-vulnerability row exists in the current Member 2 risk register; this is recorded as an assurance control, not forced into an unrelated risk.
 
 **Component:** Python project dependencies
 
@@ -118,7 +118,7 @@ The local Pretalx development version was skipped because it could not be found 
 
 ### SEC-F07 — OWASP ZAP Passive Assessment
 
-**Risk ID:** RISK-ID-PENDING (obtain from Member 2)
+**Risk linkage:** PR-07 (security / information disclosure assurance).
 
 **Component:** Web application and browser-facing workflows
 
@@ -145,7 +145,7 @@ The dependency audit found no known vulnerabilities among 142 audited packages. 
 
 A ZAP passive-scan workflow and proxy configuration have been added, but the workflow has not yet produced a verified report. The unassigned-reviewer denial also requires an additional automated test.
 
-The assessment is partially complete. Final completion requires a successful ZAP scan, additional access-control verification where applicable, production cookie-configuration confirmation and official team risk-register IDs.
+The assessment is partially complete. SEC-05 is implemented but awaits execution. The ZAP workflow is implemented but awaits a generated and reviewed report. Production cookie configuration still requires deployment confirmation.
 
 ## 5. Evidence Index
 
