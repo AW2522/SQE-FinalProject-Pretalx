@@ -100,3 +100,8 @@ jobs:
         run: just test-coverage -n auto -p no:sugar
         env:
           PRETALX_CONFIG_FILE: 'src/tests/ci_${{ matrix.database }}.cfg'
+
+      - name: Run Member 3 recovery failure-injection test
+        run: uv run pytest tests/team/perf/test_recovery.py -q
+        env:
+          PRETALX_CONFIG_FILE: 'src/tests/ci_${{ matrix.database }}.cfg'
