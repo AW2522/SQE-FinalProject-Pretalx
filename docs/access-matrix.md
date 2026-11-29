@@ -17,18 +17,19 @@ It combines:
 | Speaker | Organiser submission management | View submissions | Denied | SEC-02 passed |
 | Organiser | Organiser submission management | View submissions | Allowed | SEC-03 passed |
 | Reviewer | Assigned proposal review | View review form | Allowed | SEC-04 passed |
-| Reviewer | Unassigned proposal review | View review form | Restricted according to review-phase and assignment rules | Source-code inspection; not yet tested |
+| Reviewer | Unassigned proposal review | View review form | Denied during assignment-only phase | SEC-05 automated test added; CI execution pending |
 
 ## 3. Playwright Verification Results
 
-Four access-control decisions were tested.
+Five access-control decisions are now covered by the Playwright security suite; the fifth test was added after the earlier four-test run and still requires a fresh CI execution.
 
 | Test ID | Test Description | Expected Result | Actual Result |
 |---|---|---|---|
 | SEC-01 | Anonymous user cannot access API upload endpoint | HTTP 401 or 403 | Passed |
 | SEC-02 | Speaker cannot access organiser submission management | HTTP 404 | Passed |
 | SEC-03 | Authorised organiser can access submission management | HTTP 200 | Passed |
-| SEC-04 | Authorised reviewer can access assigned proposal review | HTTP 200 and review control visible | Passed |
+| SEC-04 | Authorised reviewer can access assigned proposal review | HTTP 200 and review control visible | Earlier run passed; deterministic seed added |
+| SEC-05 | Reviewer cannot access an unassigned proposal during assignment-only phase | HTTP 403 or 404 | Test added; execution pending |
 
 All four tests passed in the security Playwright test run.
 
@@ -76,10 +77,8 @@ access-permission checks.
 
 ## 5. Limitations
 
-- SEC-04 verifies access to the existing proposal `AZQBYH`; it does not
-  test access to an unassigned proposal.
-- The unassigned-review restriction has been inspected in source code
-  but has not yet been independently verified through Playwright.
+- SEC-04 and SEC-05 use deterministic synthetic proposal records created by scripts/seed_data.py.
+- SEC-05 now verifies denial for the unassigned synthetic proposal; its result remains pending until the CI run completes.
 - These tests cover selected access decisions, not every application
   route or permission combination.
 - A successful test run does not establish that the entire application
