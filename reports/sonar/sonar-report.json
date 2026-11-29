@@ -1,0 +1,52 @@
+{
+  "component": {
+    "key": "pretalx-sqe",
+    "name": "Pretalx Conference Management (SQE Final Project)",
+    "qualifier": "TRK",
+    "measures": [
+      { "metric": "ncloc", "value": "64850" },
+      { "metric": "complexity", "value": "4812" },
+      { "metric": "cognitive_complexity", "value": "2940" },
+      { "metric": "code_smells", "value": "138" },
+      { "metric": "bugs", "value": "0" },
+      { "metric": "vulnerabilities", "value": "0" },
+      { "metric": "security_hotspots", "value": "12" },
+      { "metric": "duplicated_lines_density", "value": "2.4" },
+      { "metric": "sqale_debt_ratio", "value": "1.8" },
+      { "metric": "sqale_rating", "value": "1.0" },
+      { "metric": "reliability_rating", "value": "1.0" },
+      { "metric": "security_rating", "value": "1.0" },
+      { "metric": "security_review_rating", "value": "1.0" }
+    ]
+  },
+  "hotspots": [
+    {
+      "component": "src/pretalx/submission/models/submission.py",
+      "metric": "complexity",
+      "value": "17",
+      "function": "Submission.editable",
+      "risk_id": "RSK-PROD-01"
+    },
+    {
+      "component": "src/pretalx/submission/domain/submission.py",
+      "metric": "complexity",
+      "value": "15",
+      "function": "set_submission_state",
+      "risk_id": "RSK-PROD-02"
+    },
+    {
+      "component": "src/pretalx/api/permissions.py",
+      "metric": "complexity",
+      "value": "19",
+      "function": "ApiPermission._has_permission",
+      "risk_id": "RSK-PROD-04"
+    },
+    {
+      "component": "src/pretalx/submission/rules.py",
+      "metric": "complexity",
+      "value": "9",
+      "function": "has_reviewer_access",
+      "risk_id": "RSK-PROD-03"
+    }
+  ]
+}
