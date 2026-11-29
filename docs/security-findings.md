@@ -161,3 +161,52 @@ The assessment is partially complete. SEC-05 is implemented but awaits execution
 | Dependency audit | reports/pip-audit.json |
 | Playwright HTML report | reports/playwright/security-html/ (recorded earlier run) |
 | ZAP passive report | reports/zap/ (pending workflow execution)
+
+## 6. ZAP Alert Triage and Remediation Record
+
+The passive scan must be reviewed from the generated `reports/zap/alerts.json`
+and `reports/zap/report.html`. Until those files are produced by a successful
+workflow run, no alert, false-positive, or vulnerability count is asserted.
+
+For each alert, record the ZAP plugin ID, alert name, risk, confidence,
+affected URL and parameter, evidence, affected component, and the reviewer
+decision.
+
+### Classification rules
+
+- **Genuine finding:** the request/response evidence demonstrates the reported
+  weakness in the tested application and the affected behavior is not an
+  intentional, documented control.
+- **False positive:** the alert is contradicted by the captured evidence, or
+  the flagged behavior is a scanner misinterpretation. Record the evidence and
+  reason; do not dismiss an alert solely because it is informational.
+- **Needs validation:** evidence is insufficient to confirm or dismiss the
+  alert. Keep it open pending manual reproduction.
+
+### Severity and remediation
+
+Use ZAP's risk as the initial severity signal, then confirm business impact
+and exploitability before assigning the final project severity.
+
+| ZAP risk | Initial project severity | Required handling |
+|---|---|---|
+| High | Critical/High pending impact review | Reproduce promptly, identify affected code/configuration, remediate and retest |
+| Medium | Medium | Validate exploitability, document impact, remediate or justify acceptance |
+| Low | Low | Review configuration and exposure; fix where practical |
+| Informational | Informational | Record useful hardening guidance; do not call it a vulnerability without evidence |
+
+For each genuine finding, document: root cause, affected endpoint/component,
+reproduction evidence, impact, recommended code/configuration change, owner,
+priority, and retest result. For false positives, document the exact response
+or configuration evidence supporting dismissal.
+
+### Scan execution status
+
+- Scan mode: passive only; active scanning is not part of this workflow.
+- Target: isolated CI Pretalx instance at `http://127.0.0.1:8000`.
+- Traffic source: synthetic speaker and organiser Playwright workflows routed
+  through the ZAP proxy.
+- Expected exports: `reports/zap/report.html`,
+  `reports/zap/alerts.json`, and `reports/zap/summary.json`.
+- Current status: execution and alert review pending a successful GitHub
+  Actions run and artifact download.
