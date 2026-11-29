@@ -30,6 +30,7 @@ recursive-include src/pretalx/mail/templates *
 recursive-include src/pretalx/orga/templates *
 recursive-include src/pretalx/schedule/templates *
 recursive-exclude src/tests *
+include src/tests/api/test_mixins.py
 recursive-include src/pretalx *.py
 recursive-include src/pretalx *.license
 
