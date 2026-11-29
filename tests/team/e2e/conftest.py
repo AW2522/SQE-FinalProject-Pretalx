@@ -13,15 +13,19 @@ Environment variables (all have defaults matching Member 3's seed):
 """
 
 import os
+import sys
 import subprocess
 import pytest
 from playwright.sync_api import sync_playwright, Page, BrowserContext
+
+# Ensure the e2e directory itself is on sys.path so `helpers` is importable
+sys.path.insert(0, os.path.dirname(__file__))
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
 
-BASE_URL = os.environ.get("BASE_URL", "http://localhost:8000")
+BASE_URL = os.environ.get("BASE_URL", "http://127.0.0.1:8000")
 EVENT_SLUG = os.environ.get("EVENT_SLUG", "sqe-conf")
 
 ORGA_EMAIL = os.environ.get("ORGA_EMAIL", "organiser@sqe.test")
@@ -101,12 +105,12 @@ def anon_context(browser) -> BrowserContext:
 # ---------------------------------------------------------------------------
 
 def _get_api_token() -> str:
-    """Read organiser API token stored by run_e2e_tests.sh in $API_TOKEN."""
-    token = os.environ.get("API_TOKEN", "")
+    """Read organiser API token — set by run_e2e_now.sh as API_TOKEN or PRETALX_ORGA_TOKEN."""
+    token = os.environ.get("API_TOKEN", "") or os.environ.get("PRETALX_ORGA_TOKEN", "")
     if not token:
         raise RuntimeError(
-            "API_TOKEN env var not set. Run tests via scripts/run_e2e_tests.sh "
-            "which provisions the token automatically."
+            "API_TOKEN (or PRETALX_ORGA_TOKEN) env var not set. "
+            "Run tests via scripts/run_e2e_now.sh which provisions the token automatically."
         )
     return token
 
@@ -154,7 +158,11 @@ def _login(page: Page, path: str, email: str, password: str) -> None:
     """Navigate to login page and authenticate."""
     page.goto(f"{BASE_URL}{path}")
     page.wait_for_load_state("networkidle")
-    page.get_by_label("E-mail").fill(email)
-    page.get_by_label("Password").fill(password)
-    page.get_by_role("button", name="Login").click()
+    # Pretalx uses name="login_email" and name="login_password" (not "email"/"password")
+    email_input = page.locator("input[name='login_email'], #id_login_email").first
+    email_input.wait_for(state="visible", timeout=15000)
+    email_input.fill(email)
+    page.locator("input[name='login_password'], #id_login_password").first.fill(password)
+    # Button text is "Log in" (with space)
+    page.locator("button.btn-success, button:has-text('Log in')").first.click()
     page.wait_for_load_state("networkidle")

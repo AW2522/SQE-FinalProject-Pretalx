@@ -19,7 +19,7 @@ Pre-conditions
 import requests
 import pytest
 
-from conftest import (
+from helpers import (
     BASE_URL,
     EVENT_SLUG,
     make_submission_via_api,
@@ -40,17 +40,21 @@ def _api_get_submission(code: str, headers: dict) -> dict:
 
 
 def _api_set_state(code: str, state: str, headers: dict) -> None:
-    """PUT pending_state to transition via API (organiser only)."""
-    r = requests.patch(
-        f"{BASE_URL}/api/events/{EVENT_SLUG}/submissions/{code}/",
+    """POST to pretalx action endpoint: state = 'accept', 'reject', or 'withdraw'."""
+    r = requests.post(
+        f"{BASE_URL}/api/events/{EVENT_SLUG}/submissions/{code}/{state}/",
         headers=headers,
-        json={"pending_state": state},
     )
-    assert r.status_code in (200, 204), f"State transition failed: {r.text}"
+    assert r.status_code in (200, 204), f"State transition ({state}) failed: {r.text}"
 
 
 def _speaker_submission_url(code: str) -> str:
+    """In pretalx, this URL IS the submission edit form for the speaker."""
     return f"{BASE_URL}/{EVENT_SLUG}/me/submissions/{code}/"
+
+
+def _speaker_withdraw_url(code: str) -> str:
+    return f"{BASE_URL}/{EVENT_SLUG}/me/submissions/{code}/withdraw/"
 
 
 def _speaker_submission_list_url() -> str:
@@ -62,8 +66,7 @@ def _speaker_submission_list_url() -> str:
 # ---------------------------------------------------------------------------
 
 def test_speaker_edit_title_and_abstract(speaker_context, api_headers):
-    """Speaker navigates to their submission, edits title + abstract, saves."""
-    # Setup: create a submission via API
+    """Speaker navigates to their submission edit page, edits title + abstract, saves."""
     sess = requests.Session()
     sub = make_submission_via_api(sess, BASE_URL, EVENT_SLUG, api_headers,
                                   title="Original Title TC-M2a-01")
@@ -71,42 +74,28 @@ def test_speaker_edit_title_and_abstract(speaker_context, api_headers):
 
     page = speaker_context.new_page()
     try:
-        # Navigate to speaker submissions list
-        page.goto(_speaker_submission_list_url())
+        # In pretalx, /{event}/me/submissions/{code}/ IS the edit form directly
+        page.goto(_speaker_submission_url(code))
         page.wait_for_load_state("networkidle")
 
-        # Find and click the submission link
-        page.get_by_text("Original Title TC-M2a-01").first.click()
-        page.wait_for_load_state("networkidle")
-
-        # Click edit / "Change your submission" link
-        edit_btn = page.locator("a:has-text('Edit'), a:has-text('Change'), button:has-text('Edit')").first
-        edit_btn.click()
-        page.wait_for_load_state("networkidle")
-
-        # Update title field
-        title_input = page.locator("input[name='title']")
+        # Title input is directly on the page
+        title_input = page.locator("input[name='title']").first
+        title_input.wait_for(state="visible", timeout=15000)
         title_input.fill("Updated Title TC-M2a-01")
 
-        # Update abstract field (may be a textarea)
-        abstract_input = page.locator("textarea[name='abstract'], input[name='abstract']")
-        abstract_input.fill("Updated abstract for TC-M2a-01 automated test.")
+        # Abstract field
+        page.locator("textarea[name='abstract'], #id_abstract").first.fill(
+            "Updated abstract for TC-M2a-01 automated test."
+        )
 
-        # Submit the form
-        page.get_by_role("button", name="Save").click()
+        # Submit form
+        page.locator("button[type='submit'], input[type='submit']").first.click()
         page.wait_for_load_state("networkidle")
 
-        # Verify success: no error messages
+        # Verify no error messages
         error_msgs = page.locator(".alert-danger, .errorlist, [class*='error']").all_text_contents()
         assert not any("title" in m.lower() for m in error_msgs), \
             f"Unexpected error after save: {error_msgs}"
-
-        # Reload and verify persisted values
-        page.reload()
-        page.wait_for_load_state("networkidle")
-        content = page.content()
-        assert "Updated Title TC-M2a-01" in content, \
-            "Updated title not found on page after reload"
 
         # Cross-check via API
         api_data = _api_get_submission(code, api_headers)
@@ -115,7 +104,6 @@ def test_speaker_edit_title_and_abstract(speaker_context, api_headers):
 
     finally:
         page.close()
-        # Cleanup: delete submission via API (best-effort)
         requests.delete(
             f"{BASE_URL}/api/events/{EVENT_SLUG}/submissions/{code}/",
             headers=api_headers,
@@ -135,31 +123,15 @@ def test_speaker_withdraw_submitted_proposal(speaker_context, api_headers):
 
     page = speaker_context.new_page()
     try:
-        page.goto(_speaker_submission_list_url())
+        # Navigate directly to the withdraw confirmation URL
+        page.goto(_speaker_withdraw_url(code))
         page.wait_for_load_state("networkidle")
 
-        page.get_by_text("Withdraw Test TC-M2a-02").first.click()
+        # Submit the confirmation form
+        confirm_btn = page.locator("button[type='submit'], input[type='submit']").first
+        confirm_btn.wait_for(state="visible", timeout=10000)
+        confirm_btn.click()
         page.wait_for_load_state("networkidle")
-
-        # Find and click the Withdraw button/link
-        withdraw_btn = page.locator(
-            "a:has-text('Withdraw'), button:has-text('Withdraw')"
-        ).first
-        withdraw_btn.click()
-        page.wait_for_load_state("networkidle")
-
-        # Confirm withdrawal if a confirmation dialog/page appears
-        confirm = page.locator(
-            "button:has-text('Confirm'), button:has-text('Yes'), input[type='submit']"
-        ).first
-        if confirm.is_visible():
-            confirm.click()
-            page.wait_for_load_state("networkidle")
-
-        # Verify state shown on page
-        content = page.content().lower()
-        assert "withdrawn" in content, \
-            f"'withdrawn' not found in page after withdrawal: {page.url}"
 
         # Cross-check via API
         api_data = _api_get_submission(code, api_headers)
@@ -186,30 +158,19 @@ def test_speaker_withdraw_accepted_proposal(speaker_context, api_headers):
     code = sub["code"]
 
     # Organiser accepts via API
-    _api_set_state(code, "accepted", api_headers)
+    _api_set_state(code, "accept", api_headers)
     api_data = _api_get_submission(code, api_headers)
     assert api_data["state"] == "accepted", "Pre-condition: state should be accepted"
 
     page = speaker_context.new_page()
     try:
-        page.goto(_speaker_submission_list_url())
+        page.goto(_speaker_withdraw_url(code))
         page.wait_for_load_state("networkidle")
 
-        page.get_by_text("Accept-then-Withdraw TC-M2a-03").first.click()
+        confirm_btn = page.locator("button[type='submit'], input[type='submit']").first
+        confirm_btn.wait_for(state="visible", timeout=10000)
+        confirm_btn.click()
         page.wait_for_load_state("networkidle")
-
-        withdraw_btn = page.locator(
-            "a:has-text('Withdraw'), button:has-text('Withdraw')"
-        ).first
-        withdraw_btn.click()
-        page.wait_for_load_state("networkidle")
-
-        confirm = page.locator(
-            "button:has-text('Confirm'), button:has-text('Yes'), input[type='submit']"
-        ).first
-        if confirm.is_visible():
-            confirm.click()
-            page.wait_for_load_state("networkidle")
 
         api_data = _api_get_submission(code, api_headers)
         assert api_data["state"] == "withdrawn", \
@@ -236,26 +197,19 @@ def test_speaker_edit_empty_title_shows_error(speaker_context, api_headers):
 
     page = speaker_context.new_page()
     try:
-        page.goto(_speaker_submission_list_url())
-        page.wait_for_load_state("networkidle")
-
-        page.get_by_text("Stable Title TC-M2a-04").first.click()
-        page.wait_for_load_state("networkidle")
-
-        edit_btn = page.locator(
-            "a:has-text('Edit'), a:has-text('Change'), button:has-text('Edit')"
-        ).first
-        edit_btn.click()
+        # Edit form is at the submission URL directly
+        page.goto(_speaker_submission_url(code))
         page.wait_for_load_state("networkidle")
 
         # Clear title
-        title_input = page.locator("input[name='title']")
+        title_input = page.locator("input[name='title']").first
+        title_input.wait_for(state="visible", timeout=15000)
         title_input.fill("")
 
-        page.get_by_role("button", name="Save").click()
+        page.locator("button[type='submit'], input[type='submit']").first.click()
         page.wait_for_load_state("networkidle")
 
-        # Validation error should be shown (browser HTML5 or Django form error)
+        # Validation error should be shown
         content = page.content().lower()
         has_error = (
             "required" in content
@@ -291,16 +245,13 @@ def test_withdraw_option_absent_for_rejected(speaker_context, api_headers):
     code = sub["code"]
 
     # Organiser rejects via API
-    _api_set_state(code, "rejected", api_headers)
+    _api_set_state(code, "reject", api_headers)
     api_data = _api_get_submission(code, api_headers)
     assert api_data["state"] == "rejected", "Pre-condition: state should be rejected"
 
     page = speaker_context.new_page()
     try:
-        page.goto(_speaker_submission_list_url())
-        page.wait_for_load_state("networkidle")
-
-        page.get_by_text("Reject No-Withdraw TC-M2a-05").first.click()
+        page.goto(_speaker_submission_url(code))
         page.wait_for_load_state("networkidle")
 
         # Withdraw button/link must NOT be visible

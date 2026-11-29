@@ -20,7 +20,7 @@ Pre-conditions
 import requests
 import pytest
 
-from conftest import (
+from helpers import (
     BASE_URL,
     EVENT_SLUG,
     make_submission_via_api,
@@ -49,12 +49,32 @@ def _api_get_submission(code: str, headers: dict) -> dict:
 
 
 def _api_set_state(code: str, state: str, headers: dict) -> None:
-    r = requests.patch(
-        f"{BASE_URL}/api/events/{EVENT_SLUG}/submissions/{code}/",
+    """POST to pretalx action endpoint: state = 'accept', 'reject', or 'withdraw'."""
+    r = requests.post(
+        f"{BASE_URL}/api/events/{EVENT_SLUG}/submissions/{code}/{state}/",
         headers=headers,
-        json={"pending_state": state},
     )
-    assert r.status_code in (200, 204), f"State transition failed: {r.text}"
+    assert r.status_code in (200, 204), f"State transition ({state}) failed: {r.text}"
+
+
+def _click_state_action(page, action_class: str, action_word: str) -> None:
+    """Navigate to the state-action URL directly (bypasses closed dropdown)."""
+    sel = f"a.submission-state-{action_class}, a[href*='/{action_word}']"
+    link = page.locator(sel).first
+    href = link.get_attribute("href", timeout=10000)
+    assert href, f"Could not find action link for '{action_word}'"
+    full_url = href if href.startswith("http") else f"{BASE_URL}{href}"
+    page.goto(full_url)
+    page.wait_for_load_state("networkidle")
+    # Submit confirmation form — wait for button to be visible then click
+    confirm_btn = page.locator(
+        "button[type='submit'], input[type='submit'], "
+        f"button:has-text('{action_word.capitalize()}'), "
+        "button:has-text('Confirm'), button:has-text('Yes')"
+    ).first
+    confirm_btn.wait_for(state="visible", timeout=10000)
+    confirm_btn.click()
+    page.wait_for_load_state("networkidle")
 
 
 # ---------------------------------------------------------------------------
@@ -74,22 +94,8 @@ def test_organiser_accepts_submission(orga_context, api_headers):
         page.goto(_orga_submission_url(code))
         page.wait_for_load_state("networkidle")
 
-        # Click Accept
-        accept_btn = page.locator(
-            "a:has-text('Accept'), button:has-text('Accept'), "
-            "input[value='Accept']"
-        ).first
-        accept_btn.click()
-        page.wait_for_load_state("networkidle")
-
-        # Confirm if a confirmation dialog appears
-        confirm = page.locator(
-            "button:has-text('Confirm'), button:has-text('Yes, accept'), "
-            "button:has-text('Yes'), input[type='submit']"
-        ).first
-        if confirm.is_visible():
-            confirm.click()
-            page.wait_for_load_state("networkidle")
+        # Accept via URL navigation (dropdown item is hidden until dropdown opens)
+        _click_state_action(page, "accepted", "accept")
 
         # Page should now show "accepted" badge or text
         content = page.content().lower()
@@ -125,20 +131,8 @@ def test_organiser_rejects_submission(orga_context, api_headers):
         page.goto(_orga_submission_url(code))
         page.wait_for_load_state("networkidle")
 
-        reject_btn = page.locator(
-            "a:has-text('Reject'), button:has-text('Reject'), "
-            "input[value='Reject']"
-        ).first
-        reject_btn.click()
-        page.wait_for_load_state("networkidle")
-
-        confirm = page.locator(
-            "button:has-text('Confirm'), button:has-text('Yes, reject'), "
-            "button:has-text('Yes'), input[type='submit']"
-        ).first
-        if confirm.is_visible():
-            confirm.click()
-            page.wait_for_load_state("networkidle")
+        # Reject via URL navigation (dropdown item is hidden until dropdown opens)
+        _click_state_action(page, "rejected", "reject")
 
         content = page.content().lower()
         assert "rejected" in content, \
@@ -168,7 +162,7 @@ def test_organiser_accepts_then_rejects(orga_context, api_headers):
     code = sub["code"]
 
     # Accept via API so we can test the Reject transition via UI
-    _api_set_state(code, "accepted", api_headers)
+    _api_set_state(code, "accept", api_headers)
     pre = _api_get_submission(code, api_headers)
     assert pre["state"] == "accepted", "Pre-condition: state should be accepted"
 
@@ -177,20 +171,8 @@ def test_organiser_accepts_then_rejects(orga_context, api_headers):
         page.goto(_orga_submission_url(code))
         page.wait_for_load_state("networkidle")
 
-        reject_btn = page.locator(
-            "a:has-text('Reject'), button:has-text('Reject'), "
-            "input[value='Reject']"
-        ).first
-        reject_btn.click()
-        page.wait_for_load_state("networkidle")
-
-        confirm = page.locator(
-            "button:has-text('Confirm'), button:has-text('Yes, reject'), "
-            "button:has-text('Yes'), input[type='submit']"
-        ).first
-        if confirm.is_visible():
-            confirm.click()
-            page.wait_for_load_state("networkidle")
+        # Reject via URL navigation
+        _click_state_action(page, "rejected", "reject")
 
         api_data = _api_get_submission(code, api_headers)
         assert api_data["state"] == "rejected", \
