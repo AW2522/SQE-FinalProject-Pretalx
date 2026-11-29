@@ -19,8 +19,7 @@ class ParetoGeneratorTests(unittest.TestCase):
             root = Path(directory)
             source = root / "defects.csv"
             source.write_text(
-                "defect_id,title,category,severity,priority,status\n",
-                encoding="utf-8",
+                "defect_id,title,category,severity,priority,status\n", encoding="utf-8"
             )
             output = root / "reports"
             with (
@@ -29,9 +28,9 @@ class ParetoGeneratorTests(unittest.TestCase):
             ):
                 MODULE.main()
             svg = (output / "pareto.svg").read_text()
-            assert "No confirmed defect data" in svg
+            self.assertIn("No confirmed defect data", svg)  # noqa: PT009
             with (output / "pareto.csv").open(newline="", encoding="utf-8") as stream:
-                assert list(csv.DictReader(stream)) == []
+                self.assertEqual(list(csv.DictReader(stream)), [])  # noqa: PT009
 
     def test_confirmed_rows_are_sorted_and_cumulative(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -56,9 +55,9 @@ class ParetoGeneratorTests(unittest.TestCase):
             categories = [row["category"] for row in rows]
             counts = [row["count"] for row in rows]
             cumulative = [row["cumulative_percentage"] for row in rows]
-            assert categories == ["Security", "Usability"]
-            assert counts == ["2", "1"]
-            assert cumulative == ["66.67", "100.0"]
+            self.assertEqual(categories, ["Security", "Usability"])  # noqa: PT009
+            self.assertEqual(counts, ["2", "1"])  # noqa: PT009
+            self.assertEqual(cumulative, ["66.67", "100.0"])  # noqa: PT009
 
 
 if __name__ == "__main__":
