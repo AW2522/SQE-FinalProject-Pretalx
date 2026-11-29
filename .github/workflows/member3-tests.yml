@@ -61,10 +61,10 @@ jobs:
           done
           cat "$RUNNER_TEMP/pretalx-server.log"
           exit 1
+      - name: Run role and API security tests first (before workflow state changes)
+        run: npx playwright test --config=playwright.security.config.ts
       - name: Run speaker, organiser, reviewer and usability workflows
         run: npx playwright test --config=playwright.config.ts
-      - name: Run role and API security tests
-        run: npx playwright test --config=playwright.security.config.ts
       - name: Test defect Pareto generator
         run: |
           python -m unittest discover -s tests/team/defects -p 'test_*.py' -v
