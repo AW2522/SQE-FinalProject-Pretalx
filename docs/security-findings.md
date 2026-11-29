@@ -137,7 +137,7 @@ The local Pretalx development version was skipped because it could not be found 
 
 ## 4. Overall Conclusion
 
-Four Playwright access-control tests passed in the earlier recorded run. Source-code inspection identified API authentication, token permission, reviewer assignment and organiser access controls.
+Four Playwright access-control tests passed in the earlier recorded run. A fifth test (SEC-05) has since been added for denial of an unassigned reviewer proposal, with deterministic assigned/unassigned synthetic proposal records in the seed script. SEC-05 has not yet been executed in a fresh CI run. Source-code inspection identified API authentication, token permission, reviewer assignment and organiser access controls.
 
 The local Django cookie settings were inspected. The session cookie has HttpOnly=True and SameSite=Lax, while SESSION_COOKIE_SECURE=False in the inspected local configuration. Production configuration still requires confirmation.
 
