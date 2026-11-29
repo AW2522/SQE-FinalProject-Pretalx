@@ -42,9 +42,15 @@ def test_state_change_role_permission_matrix(
         headers=headers_map[role],
         timeout=10,
     )
-    assert resp.status_code == expected_status, (
-        f"Role {role}: expected {expected_status}, got {resp.status_code}: {resp.text}"
-    )
+    if role == "reviewer":
+        # WKN-API-02: Pretalx returns 404 (object hidden from non-orga queryset) or 403 Forbidden
+        assert resp.status_code in (403, 404), (
+            f"Role {role}: expected 403/404, got {resp.status_code}: {resp.text}"
+        )
+    else:
+        assert resp.status_code == expected_status, (
+            f"Role {role}: expected {expected_status}, got {resp.status_code}: {resp.text}"
+        )
 
     # Read back shared record with organiser token to verify persisted state
     readback = requests.get(
