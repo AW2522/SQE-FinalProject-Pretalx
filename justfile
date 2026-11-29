@@ -138,6 +138,7 @@ djangofmt *args="":
     -{{ uv_dev }} djangofmt \
         --extend-exclude doc \
         --extend-exclude frontend \
+        --extend-exclude reports \
         --extend-exclude src/pretalx/common/templates/common/powered_by.html \
         {{ args }} .
 

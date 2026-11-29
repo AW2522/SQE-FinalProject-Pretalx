@@ -10,26 +10,28 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
         {% if widget.attrs.lang %}lang="{{ widget.attrs.lang }}"{% endif %}
         {% if widget.attrs.title %}title="{{ widget.attrs.title }}"{% endif %}
     >
-        <div class="markdown-nav" role="tablist" id="nav-tab-{{ widget.name }}">
+        <div class="markdown-nav" role="radiogroup" id="nav-tab-{{ widget.name }}">
             <input
-                role="tab"
                 type="radio"
                 id="tab-markdown-{{ widget.name }}-text"
                 name="markdown-nav-{{ widget.name }}"
                 aria-controls="tabpanel-markdown-{{ widget.name }}-text"
-                aria-selected="true"
                 checked
             >
-            <label for="tab-markdown-{{ widget.name }}-text">{% translate "Text" %}</label>
+            <label
+                id="label-markdown-{{ widget.name }}-text"
+                for="tab-markdown-{{ widget.name }}-text"
+            >{% translate "Text" %}</label>
             <input
-                role="tab"
                 type="radio"
                 id="tab-markdown-{{ widget.name }}-preview"
                 name="markdown-nav-{{ widget.name }}"
                 aria-controls="tabpanel-markdown-{{ widget.name }}-preview"
-                aria-selected="false"
             >
-            <label for="tab-markdown-{{ widget.name }}-preview">{% translate "Preview" %}</label>
+            <label
+                id="label-markdown-{{ widget.name }}-preview"
+                for="tab-markdown-{{ widget.name }}-preview"
+            >{% translate "Preview" %}</label>
         </div>
         <markdown-toolbar for="{{ widget.attrs.id }}" class="markdown-toolbar">
             <md-bold aria-label="{% translate 'Bold' %}"><i class="fa fa-bold" aria-hidden="true"></i></md-bold>
@@ -66,7 +68,7 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
     <div
         class="markdown-tabpanel"
         id="tabpanel-markdown-{{ widget.name }}-text"
-        aria-labelledby="tab-markdown-{{ widget.name }}-text"
+        aria-labelledby="label-markdown-{{ widget.name }}-text"
         tabindex="0"
         aria-hidden="false"
     >
@@ -76,7 +78,7 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
     <div
         class="markdown-tabpanel markdown-preview"
         id="tabpanel-markdown-{{ widget.name }}-preview"
-        aria-labelledby="tab-markdown-{{ widget.name }}-preview"
+        aria-labelledby="label-markdown-{{ widget.name }}-preview"
         tabindex="0"
         aria-hidden="true"
     >

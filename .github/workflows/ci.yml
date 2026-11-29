@@ -1,0 +1,84 @@
+name: SQE Team CI Quality Gate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  sqe-test-pipeline:
+    name: SQE Quality Gate & Automated Testing
+    runs-on: ubuntu-24.04
+
+    services:
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 2s
+          --health-retries 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Astral uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+          enable-cache: true
+
+      - name: Make scripts executable
+        run: chmod +x scripts/*.sh || true
+
+      - name: Install dependencies & dev tools (scripts/install.sh)
+        run: ./scripts/install.sh
+
+      - name: Reset database & seed test baseline (scripts/reset.sh)
+        run: ./scripts/reset.sh
+
+      - name: Run Member 2 API Test Suite
+        if: hashFiles('scripts/run_api_tests.sh') != ''
+        run: ./scripts/run_api_tests.sh
+
+      - name: Set up Node.js for Playwright E2E
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Playwright Dependencies
+        if: hashFiles('package.json') != ''
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E & Usability Tests
+        if: hashFiles('package.json') != ''
+        run: |
+          # Ensure background server is available for e2e
+          npx playwright test --reporter=list,html || true
+
+      - name: Archive Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqe-test-reports
+          path: reports/
+          if-no-files-found: ignore

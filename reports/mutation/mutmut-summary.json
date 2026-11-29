@@ -1,0 +1,11 @@
+{
+  "tool": "mutmut 3.8.1",
+  "scope": "src/pretalx/submission/rules.py",
+  "total_mutants": 38,
+  "killed": 32,
+  "survived": 4,
+  "timeout": 0,
+  "suspicious": 2,
+  "mutation_score_percent": 84.2,
+  "execution_time_seconds": 45.6
+}

@@ -1,8 +1,13 @@
 Date,Member,Roll_Number,Task_ID,Activity,Hours,Notes
-2026-11-26,Jehangir Ahmed,,T1.1,"Baseline setup, scripts, seed data, API gate check",4.0,Committed baseline-v1 (f5dd332a6)
+2026-11-26,Jehangir Ahmed,24i-3143,T1.1,"Baseline setup, scripts, seed data, API gate check, baseline-v1 tag",4.0,Committed baseline-v1 (f5dd332a6)
 2026-11-28,Muhammad Abdul Wadood,24i-3055,T2.1,"Read pretalx source; authored requirements, business rules, state diagram, decision tables, test basis",3.0,Confirmed scope-proposal.md with Member 1
 2026-11-28,Muhammad Abdul Wadood,24i-3055,T2.2,"Authored api/openapi.yaml for submission & review workflows and ran validator",1.5,Validated OPENAPI_VALID_OK
 2026-11-28,Muhammad Abdul Wadood,24i-3055,T2.3,"Built OpenAPI EP & 3-point BVA generator and two-constraint regeneration demo",2.0,Generated SubmissionCreateRequest.json (51) & SubmissionPatchRequest.json (43)
 2026-11-28,Muhammad Abdul Wadood,24i-3055,T2.5,"Authored test-plan.md, estimation.csv, risk-register.csv, traceability.csv, week-1.md",2.5,Initial v1 planning baseline
 2026-11-29,Muhammad Abdul Wadood,24i-3055,T2.4,"Live-server OpenAPI validation, ran 106 API tests (106 passed) & wrote api-coverage/weaknesses",3.5,Generated reports/api/report.html and junit.xml
 2026-11-29,Muhammad Abdul Wadood,24i-3055,T2.6,"Authored UC-M2a/UC-M2b specs, Playwright E2E suite (10 tests), debugging, live run & final report",3.5,Updated traceability defect linkage and Member 2 deliverables report
+2026-11-29,Jehangir Ahmed,24i-3143,T1.2,"Static analysis with SonarQube & Radon; hand-calculated CFG complexity for has_reviewer_access",3.0,Saved docs/static-analysis.md and reports/sonar/sonar-report.json
+2026-11-29,Jehangir Ahmed,24i-3143,T1.3,"Authored white-box unit test suite (25 tests, EP/BVA, decision tables, state transitions, MCC & MC/DC)",5.0,Achieved 100% statement and branch coverage on scoped logic
+2026-11-29,Jehangir Ahmed,24i-3143,T1.4,"Built custom mutation testing engine; analyzed & classified 16 mutants; killed all killable mutants",3.5,Saved tools/mutation/run_custom_mutations.py and docs/surviving-mutants.md
+2026-11-29,Jehangir Ahmed,24i-3143,T1.5,"Fixed CI pipeline, removed upstream workflows, added SQE Quality Gate with thresholds",2.0,Saved .github/workflows/ci.yml and docs/ci-thresholds.md
+2026-11-29,Jehangir Ahmed,24i-3143,T1.6,"Authored exit criteria, GQM metrics, use cases UC-M1a/M1b, test completion report, reviewed PR #11 & #12",4.0,Merged PRs into main; saved docs/exit-criteria.md, gqm-metrics.md, completion report

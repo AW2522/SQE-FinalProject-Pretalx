@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-11-29T18:45:00Z",
+  "tool": "SQE Custom Mutation Engine (Python 3.13)",
+  "total_mutants": 6,
+  "killed": 6,
+  "survived": 0,
+  "mutation_score_percent": 100.0,
+  "mutants": [
+    {
+      "id": "MUT-BOP-01",
+      "name": "Title Boundary Off-by-One (max_length=1000 -> 999)",
+      "rule": "BR-01 Boundary limit (title 1000 chars)",
+      "target_file": "src/pretalx/submission/models/submission.py",
+      "outcome": "KILLED",
+      "killer_test": "tests/team/unit/test_br01_boundary.py::TestBR01TitleBoundary::test_title_3point_bva[1000-True-BVA exactly at upper bound (1000 chars)]"
+    },
+    {
+      "id": "MUT-BOP-02",
+      "name": "Slot Count MinValue Inversion (MinValueValidator(1) -> 2)",
+      "rule": "BR-01 Slot count minimum bound",
+      "target_file": "src/pretalx/submission/models/submission.py",
+      "outcome": "KILLED",
+      "killer_test": "tests/team/unit/test_br01_boundary.py::TestBR01SlotCountBoundary::test_slot_count_3point_bva[1-True-BVA exactly at minimum limit (1 slot)]"
+    },
+    {
+      "id": "MUT-LCO-01",
+      "name": "CfP Open Logical Inversion (and -> or)",
+      "rule": "BR-02 Multi-condition Decision (is_cfp_open)",
+      "target_file": "src/pretalx/submission/rules.py:53",
+      "outcome": "KILLED",
+      "killer_test": "tests/team/unit/test_br02_decisions.py::TestBR02DecisionTableIsCfpOpen::test_r2_cfp_deadline_past"
+    },
+    {
+      "id": "MUT-LCO-02",
+      "name": "Can Be Reviewed Logical Inversion (and -> or)",
+      "rule": "BR-02 Multi-condition Decision (can_be_reviewed)",
+      "target_file": "src/pretalx/submission/rules.py:141",
+      "outcome": "KILLED",
+      "killer_test": "tests/team/unit/test_br02_decisions.py::TestBR02DecisionTableCanBeReviewed::test_r2_phase_cannot_review"
+    },
+    {
+      "id": "MUT-SGO-01",
+      "name": "Drop Same-State No-Op Guard",
+      "rule": "BR-03 State Machine Idempotency Guard",
+      "target_file": "src/pretalx/submission/domain/submission.py:207",
+      "outcome": "KILLED",
+      "killer_test": "tests/team/unit/test_br03_state_transitions.py::TestBR03StateTransitions::test_same_state_is_idempotent_noop"
+    },
+    {
+      "id": "MUT-SGO-02",
+      "name": "Drop is_featured Clearing on Reject",
+      "rule": "BR-03 Side-Effect Consistency (Feature Flag Reset)",
+      "target_file": "src/pretalx/submission/domain/submission.py:228",
+      "outcome": "KILLED",
+      "killer_test": "tests/team/unit/test_br03_state_transitions.py::TestBR03StateTransitions::test_clears_is_featured_on_rejection_or_cancellation[rejected]"
+    }
+  ]
+}

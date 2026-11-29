@@ -1,0 +1,20 @@
+[run]
+branch = True
+source =
+    src/pretalx/submission
+include =
+    src/pretalx/submission/rules.py
+    src/pretalx/submission/domain/submission.py
+omit =
+    src/pretalx/submission/migrations/*
+    src/tests/*
+
+[report]
+show_missing = True
+skip_covered = False
+fail_under = 100
+exclude_lines =
+    pragma: no cover
+    def __str__
+    def __repr__
+    raise NotImplementedError

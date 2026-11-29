@@ -134,7 +134,7 @@
   .form-group {
     margin-bottom: 0;
     pointer-events: none;
-    .markdown-nav[role="tablist"] input[type="radio"][role="tab"]:checked + label {
+    .markdown-nav[role="radiogroup"] input[type="radio"]:checked + label {
       background: var(--color-bg-softer) !important;
       border-bottom-color: var(--color-border-softest) !important;
     }
