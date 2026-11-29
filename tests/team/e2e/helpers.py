@@ -1,6 +1,8 @@
 """Shared helpers and constants for E2E tests (importable module)."""
+import fcntl
+import json
 import os
-import subprocess
+
 import requests
 
 BASE_URL = os.environ.get("BASE_URL", "http://127.0.0.1:8000")
@@ -18,35 +20,20 @@ ROOT = os.environ.get(
     "/mnt/c/Users/USER/.gemini/antigravity/scratch/SQE-FinalProject-Pretalx",
 )
 
-
-def _shell_env():
-    env = os.environ.copy()
-    env.setdefault("PRETALX_DATA_DIR", f"{ROOT}/.data")
-    env.setdefault("PRETALX_CONFIG_FILE", f"{ROOT}/scripts/pretalx.sqe.cfg")
-    return env
-
-
-def _run_django_shell(script: str, timeout: int = 30) -> str:
-    """Execute a Python snippet in the Django shell and return stdout."""
-    result = subprocess.run(
-        [
-            "uv", "run", "--no-sync", f"--project={ROOT}",
-            "python", f"{ROOT}/src/manage.py",
-            "shell", "--unsafe-disable-scopes",
-        ],
-        input=script,
-        capture_output=True,
-        text=True,
-        timeout=timeout,
-        env=_shell_env(),
-    )
-    return result.stdout + result.stderr
+_SPEAKER_FIXTURE_PATH = "/tmp/e2e_speaker_fixtures.json"
 
 
 def make_submission_via_api(session, base_url: str, event_slug: str, headers: dict,
                              title: str = "E2E Test Proposal") -> dict:
-    """POST a minimal submission via the organiser API, then link the speaker
-    via the Django shell (the ``speakers`` API field is read-only on write)."""
+    """POST a minimal submission via the organiser API (pure REST, no Django shell).
+
+    The ``speakers`` field is a read-only SerializerMethodField on the pretalx
+    API, so the returned payload will show speakers=[] even though the organiser
+    can still access the submission via /orga/...
+
+    For UC-M2b tests (organiser view) this is fine.
+    For UC-M2a tests (speaker view) use ``pop_speaker_submission()`` instead.
+    """
     resp = session.post(
         f"{base_url}/api/events/{event_slug}/submissions/",
         headers=headers,
@@ -58,24 +45,30 @@ def make_submission_via_api(session, base_url: str, event_slug: str, headers: di
         },
     )
     assert resp.status_code == 201, f"Failed to create submission: {resp.text}"
-    data = resp.json()
-    code = data["code"]
+    return resp.json()
 
-    # Link speaker — the API ignores the ``speakers`` field on create because
-    # it is a SerializerMethodField (read-only).  We use the Django ORM instead.
-    script = (
-        f"from pretalx.submission.models import Submission;\n"
-        f"from pretalx.person.models import User, SpeakerProfile;\n"
-        f"s = Submission.objects.get(code='{code}');\n"
-        f"u = User.objects.get(email='speaker@sqe.test');\n"
-        f"prof, _ = SpeakerProfile.objects.get_or_create(user=u, event=s.event);\n"
-        f"s.speakers.add(prof);\n"
-        f"print('linked', s.code)\n"
-    )
-    out = _run_django_shell(script)
-    if f"linked {code}" not in out:
-        # Non-fatal: test may still find the submission through the API even
-        # without the speaker link (organiser can always read it).
-        print(f"WARNING: speaker link for {code} may have failed: {out!r}")
 
-    return data
+def pop_speaker_submission() -> dict:
+    """Return the next pre-seeded speaker-linked submission.
+
+    Submissions are created by ``scripts/preseed_e2e.py`` (via Django shell)
+    *before* the server starts, so there is no SQLite-lock contention.
+
+    Returns a dict with at least ``{"code": str, "title": str}``.
+    Raises RuntimeError if the fixture file is exhausted or missing.
+    """
+    if not os.path.exists(_SPEAKER_FIXTURE_PATH):
+        raise RuntimeError(
+            f"Pre-seed fixture not found at {_SPEAKER_FIXTURE_PATH}. "
+            "Make sure run_final.sh ran scripts/preseed_e2e.py before the server."
+        )
+    with open(_SPEAKER_FIXTURE_PATH, "r+") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        entries = json.load(fh)
+        if not entries:
+            raise RuntimeError("Speaker fixture pool is empty — add more in preseed_e2e.py.")
+        entry = entries.pop(0)
+        fh.seek(0)
+        json.dump(entries, fh)
+        fh.truncate()
+    return entry

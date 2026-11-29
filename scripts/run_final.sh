@@ -15,7 +15,7 @@ mkdir -p reports/e2e
 pkill -9 -f "manage.py runserver" 2>/dev/null || true
 sleep 2
 
-echo "==> Provisioning token..."
+echo "==> Provisioning organiser token..."
 cat > /tmp/prov_final.py << 'PYEOF'
 from pretalx.person.models import User, UserApiToken
 perms = {
@@ -39,6 +39,14 @@ if [ -z "$API_TOKEN" ]; then
 fi
 echo "    Token: ${API_TOKEN:0:8}..."
 
+echo "==> Pre-seeding speaker-linked submissions (before server starts)..."
+rm -f /tmp/e2e_speaker_fixtures.json
+$MANAGE shell --unsafe-disable-scopes < "${ROOT}/scripts/preseed_e2e.py" 2>&1
+if [ ! -f /tmp/e2e_speaker_fixtures.json ]; then
+  echo "ERROR: preseed_e2e.py did not create /tmp/e2e_speaker_fixtures.json"; exit 1
+fi
+echo "    Speaker fixtures ready."
+
 echo "==> Starting server..."
 set +e
 export PYTHONUNBUFFERED=1
@@ -49,8 +57,8 @@ for i in $(seq 1 120); do
   sleep 1
 done
 
-echo "==> Running 10 E2E tests..."
-$PY -m pytest tests/team/e2e/ -v --tb=short \
+echo "==> Running 10 E2E tests (UC-M2a + UC-M2b only)..."
+$PY -m pytest tests/team/e2e/test_uc_m2a.py tests/team/e2e/test_uc_m2b.py -v --tb=short \
   --junitxml=reports/e2e/junit.xml \
   --html=reports/e2e/report.html --self-contained-html \
   2>&1 | tee reports/e2e/pytest.log
