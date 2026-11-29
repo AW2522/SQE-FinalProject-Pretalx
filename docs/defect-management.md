@@ -39,6 +39,11 @@ Run: python scripts/generate_pareto.py
 The script writes reports/defects/pareto.csv and reports/defects/pareto.svg. An empty register produces an explicit no-data report rather than invented values.
 
 ## 7. Current evidence status
-The repository contains test suites and security/accessibility observations. These are not automatically equivalent to confirmed product defects. Populate the defect register only after reviewing relevant issue/test evidence and agreeing on classification with the project team.
+Member 2's original-team branch `wadood-member2-deliverables` contains `docs/api-gate-check.md`, `docs/api-weaknesses.md`, `docs/requirements.md`, and `docs/risk-register.csv`. The evidence-backed API weaknesses have been transferred into the Member 3 register:
+- WKN-API-01 → REQ-06 / PR-02 (High defect severity; Critical project risk).
+- WKN-API-02 → REQ-07 / PR-07 (Medium defect severity; High project risk).
+- WKN-API-03 → REQ-03 / PR-03 (Medium defect severity; High project risk).
 
-Member 2 risk IDs are not available in this repository snapshot. Keep risk references pending until the actual risk register is supplied; never invent IDs.
+The source observations were recorded by Member 1/Member 2 and have not been independently reproduced by Member 3. All three remain open pending API-owner review and regression verification. The RCA report documents this limitation. Only WKN-API-01 currently meets the project's High/Critical major-RCA threshold; the two Medium findings are documented for completeness and are not falsely labelled major.
+
+The official risk register is copied to `docs/risk-register.csv` for traceability. Do not change severity or close a record without new evidence.
