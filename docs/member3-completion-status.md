@@ -7,9 +7,9 @@ This tracker distinguishes repository implementation from evidence that still re
 | T3.1 Workflow definitions and test-account setup | Workflow definitions and synthetic seed accounts are present | Implemented; verify shared-sheet registration separately | Screenshot or record of the shared sheet registration |
 | T3.2 Playwright framework and workflows | Playwright configuration, speaker, organiser and reviewer workflow specs are present | Implemented; rerun on this branch | Fresh CI run and test report |
 | T3.3 Usability and accessibility | Accessibility and usability tests, findings, Axe and Lighthouse reports are present | Partially evidenced | Rerun tests; review remaining Axe violations and compare equivalent Lighthouse pages |
-| T3.4 Defensive security | Access matrix, attack-surface review, four role/access tests, pip-audit evidence, ZAP proxy config and passive-scan workflow are present | Partially implemented; ZAP workflow not yet executed here | Successful ZAP passive scan artifact; test unassigned reviewer access; confirm cookie settings in deployment; obtain Member 2 risk IDs |
+| T3.4 Defensive security | Access matrix, attack-surface review, five role/access tests, pip-audit evidence, ZAP proxy config and passive-scan workflow are present | Partially implemented; ZAP workflow not yet executed here | Successful ZAP passive scan artifact; test unassigned reviewer access; confirm cookie settings in deployment; review official Member 2 risk links and obtain production configuration confirmation |
 | T3.5 Performance and recovery | k6 script, target thresholds and results template are present | Test harness implemented; measurements pending | Four measured runs (1 VU x2, 5 VU x2), raw JSON, environment details and recovery evidence |
-| T3.6 Defect management | Defect triage process, blank register, RCA template, Pareto generator and generator tests are present | Process/tooling implemented; project-specific analysis pending | Actual issue/defect records, two evidence-backed major RCAs if two qualifying defects exist, generated Pareto from real records, requirement and risk traceability |
+| T3.6 Defect management | Defect register populated from Member 2's documented live API findings; three desk RCAs and fishbone evidence review; Pareto generator and tests | Evidence-based analysis added; Member 3 independent reproduction and fix verification pending | API-owner triage, regression verification, and second qualifying major RCA only if another Critical/High defect is confirmed |
 
 ## Important limitations
 
@@ -17,7 +17,7 @@ This tracker distinguishes repository implementation from evidence that still re
 - No ZAP alert count is claimed until the passive-scan workflow runs and produces artifacts.
 - SEC-05 now covers unassigned-reviewer denial, but its result is pending a fresh CI run.
 - The current local cookie observation must not be presented as production configuration without checking the deployed environment.
-- The risk register and Member 2 risk IDs were not available in this repository snapshot.
+- Member 2's official risk register is now copied to `docs/risk-register.csv`; WKN-API-01/02/03 are linked to PR-02/PR-07/PR-03 and REQ-06/REQ-07/REQ-03.
 - Do not invent defects, root causes, Pareto frequencies, risk IDs, or test results to fill evidence gaps.
 
 ## Suggested final verification sequence
@@ -29,3 +29,15 @@ This tracker distinguishes repository implementation from evidence that still re
 5. Complete RCAs for qualifying major defects and generate the Pareto chart from the populated register.
 6. Obtain the shared-sheet registration evidence and Member 2 risk register.
 7. Open a pull request from this personal repository to the original team repository for review.
+
+## Member 2 source documents consulted
+
+The following artefacts were read from the original repository branch `wadood-member2-deliverables` and used to ground Member 3 traceability: `docs/risk-register.csv`, `docs/api-gate-check.md`, `docs/api-weaknesses.md`, `docs/requirements.md`, `docs/business-rules.md`, `docs/traceability.csv`, and `docs/test-plan.md`. The risk register is copied into this branch at `docs/risk-register.csv`.
+
+## Remaining external/team dependencies
+
+- The original repository's PR branch is read-only to this integration; changes are committed to the personal fork branch used by PR #12. The PR must be reviewed/merged by the original repository maintainers.
+- The shared registration sheet screenshot/record is not present in the GitHub repository and must be supplied by the team.
+- ZAP and Playwright workflows must execute in GitHub Actions; the repository integration has not returned successful run artifacts yet.
+- k6 requires an authenticated organiser session cookie and four measured runs; no cookie or performance numbers are committed.
+- Only WKN-API-01 meets High defect severity in the evidence currently available. A second major RCA cannot be honestly claimed from the current Member 2 report.
