@@ -15,7 +15,7 @@ This tracker distinguishes repository implementation from evidence that still re
 
 - No performance figures are claimed until k6 is executed and raw results are committed.
 - No ZAP alert count is claimed until the passive-scan workflow runs and produces artifacts.
-- The existing four Playwright security tests do not include an unassigned-reviewer denial test.
+- SEC-05 now covers unassigned-reviewer denial, but its result is pending a fresh CI run.
 - The current local cookie observation must not be presented as production configuration without checking the deployed environment.
 - The risk register and Member 2 risk IDs were not available in this repository snapshot.
 - Do not invent defects, root causes, Pareto frequencies, risk IDs, or test results to fill evidence gaps.
