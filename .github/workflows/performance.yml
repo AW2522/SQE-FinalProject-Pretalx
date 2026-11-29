@@ -69,10 +69,13 @@ jobs:
       - name: Run four k6 workloads
         run: |
           mkdir -p reports/perf
-          docker run --rm -v "$PWD:/work" -w /work -e BASE_URL -e SESSION_COOKIE grafana/k6:latest run -e VUS=1 -e DURATION=60s --summary-export=reports/perf/1vu-run1.json tests/team/perf/submissions-list.js
-          docker run --rm -v "$PWD:/work" -w /work -e BASE_URL -e SESSION_COOKIE grafana/k6:latest run -e VUS=1 -e DURATION=60s --summary-export=reports/perf/1vu-run2.json tests/team/perf/submissions-list.js
-          docker run --rm -v "$PWD:/work" -w /work -e BASE_URL -e SESSION_COOKIE grafana/k6:latest run -e VUS=5 -e DURATION=60s --summary-export=reports/perf/5vu-run1.json tests/team/perf/submissions-list.js
-          docker run --rm -v "$PWD:/work" -w /work -e BASE_URL -e SESSION_COOKIE grafana/k6:latest run -e VUS=5 -e DURATION=60s --summary-export=reports/perf/5vu-run2.json tests/team/perf/submissions-list.js
+          set +e
+          overall=0
+          docker run --rm -v "$PWD:/work" -w /work -e BASE_URL -e SESSION_COOKIE grafana/k6:latest run -e VUS=1 -e DURATION=60s --summary-export=reports/perf/1vu-run1.json tests/team/perf/submissions-list.js; overall=$((overall | $?))
+          docker run --rm -v "$PWD:/work" -w /work -e BASE_URL -e SESSION_COOKIE grafana/k6:latest run -e VUS=1 -e DURATION=60s --summary-export=reports/perf/1vu-run2.json tests/team/perf/submissions-list.js; overall=$((overall | $?))
+          docker run --rm -v "$PWD:/work" -w /work -e BASE_URL -e SESSION_COOKIE grafana/k6:latest run -e VUS=5 -e DURATION=60s --summary-export=reports/perf/5vu-run1.json tests/team/perf/submissions-list.js; overall=$((overall | $?))
+          docker run --rm -v "$PWD:/work" -w /work -e BASE_URL -e SESSION_COOKIE grafana/k6:latest run -e VUS=5 -e DURATION=60s --summary-export=reports/perf/5vu-run2.json tests/team/perf/submissions-list.js; overall=$((overall | $?))
+          exit "$overall"
       - name: Record runner metadata
         if: always()
         run: |
