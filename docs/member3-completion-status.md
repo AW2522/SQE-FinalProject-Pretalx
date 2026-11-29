@@ -41,3 +41,16 @@ The following artefacts were read from the original repository branch `wadood-me
 - ZAP and Playwright workflows must execute in GitHub Actions; the repository integration has not returned successful run artifacts yet.
 - k6 requires an authenticated organiser session cookie and four measured runs; no cookie or performance numbers are committed.
 - Only WKN-API-01 meets High defect severity in the evidence currently available. A second major RCA cannot be honestly claimed from the current Member 2 report.
+
+
+## CI findings and corrective commits (29 November 2026)
+
+The first PR validation run exposed repository-level issues that were corrected on this branch:
+
+- Ruff reported formatting/import/lint issues in the new Pareto and ZAP scripts and their tests. The scripts now use standard logging, the ZAP API client restricts its URL scheme, the Python scripts package is explicit, and the test code follows the repository's lint rules.
+- Biome reported formatting differences in the Markdown editor and speaker-search accessibility changes. Those formatting differences were corrected.
+- REUSE reported missing metadata on new deliverables. A .reuse/dep5 file now records the documentation/report and source/test licensing; the licensing workflow subsequently passed.
+- The source-distribution check reported the newly added SQE files were absent from the sdist. MANIFEST.in now includes the verification deliverables and the new API-mixin test.
+- The full Pretalx test matrix reported 7,015 passing tests but failed the strict 100% coverage gate because two existing branches were uncovered: the agenda widget-visibility rule and API-version exception translation. Regression tests were added for both. Those tests have not yet been confirmed by a completed CI run.
+
+A later validation attempt completed the licensing check and frontend lint successfully. Its test and packaging jobs were cancelled when the branch was updated; the code-style job still reported formatting/lint issues at the earlier commit. The fixes above were committed after that run. Do not treat those earlier failures or cancelled jobs as evidence of a passing final build. A fresh complete CI result is still required.
