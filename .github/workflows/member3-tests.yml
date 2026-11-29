@@ -1,0 +1,87 @@
+name: Member 3 Verification
+
+on:
+  push:
+    branches: [member3-testing]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  member3-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      PRETALX_DATA_DIR: ${{ runner.temp }}/pretalx-member3-data
+      PRETALX_CONFIG_FILE: ${{ github.workspace }}/scripts/pretalx.sqe.cfg
+      BASE_URL: http://127.0.0.1:8000
+      SPEAKER_EMAIL: speaker@sqe.test
+      SPEAKER_PASSWORD: SqeTest-2026!
+      ORGANISER_EMAIL: organiser@sqe.test
+      ORGANISER_PASSWORD: SqeTest-2026!
+      REVIEWER_EMAIL: reviewer@sqe.test
+      REVIEWER_PASSWORD: SqeTest-2026!
+      ADMIN_EMAIL: admin@sqe.test
+      ADMIN_PASSWORD: SqeTest-2026!
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: astral-sh/setup-uv@v5
+      - name: Install Python and frontend dependencies
+        run: |
+          uv sync --extra dev --inexact
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Seed isolated synthetic event and accounts
+        run: bash scripts/seed.sh
+      - name: Start Pretalx
+        run: |
+          bash scripts/start.sh > "$RUNNER_TEMP/pretalx-server.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/pretalx-server.pid"
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent "$BASE_URL/sqe-conf/" >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/pretalx-server.log"
+          exit 1
+      - name: Run role and API security tests first (before workflow state changes)
+        run: npx playwright test --config=playwright.security.config.ts
+      - name: Run speaker, organiser, reviewer and usability workflows
+        run: npx playwright test --config=playwright.config.ts
+      - name: Verify server restart recovery
+        env:
+          PRETALX_SERVER_PID_FILE: ${{ runner.temp }}/pretalx-server.pid
+          PRETALX_RECOVERY_LOG: ${{ runner.temp }}/pretalx-recovery.log
+        run: bash scripts/check_recovery.sh
+      - name: Test defect Pareto generator
+        run: |
+          python -m unittest discover -s tests/team/defects -p 'test_*.py' -v
+          python scripts/generate_pareto.py
+      - name: Upload Playwright and defect evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: member3-playwright-and-defect-evidence
+          path: |
+            reports/playwright/
+            reports/defects/
+            ${{ runner.temp }}/pretalx-server.log
+          if-no-files-found: warn

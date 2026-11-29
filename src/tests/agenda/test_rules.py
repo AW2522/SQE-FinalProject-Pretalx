@@ -10,6 +10,7 @@ from pretalx.agenda.rules import (
     is_agenda_visible,
     is_submission_visible_via_featured,
     is_submission_visible_via_schedule,
+    is_submission_visible_via_widget,
     is_viewable_speaker,
     is_widget_always_visible,
     is_widget_visible,
@@ -254,3 +255,24 @@ def test_are_featured_submissions_visible(is_public, show_featured, expected):
 
     with scope(event=event):
         assert are_featured_submissions_visible(None, event) is expected
+
+
+@pytest.mark.django_db
+def test_is_submission_visible_via_widget_with_current_slot(published_talk_slot):
+    submission = published_talk_slot.submission
+    event = submission.event
+
+    with scope(event=event):
+        assert is_submission_visible_via_widget(None, submission) is True
+
+
+@pytest.mark.django_db
+def test_is_submission_visible_via_widget_without_visible_widget_or_slot():
+    event = EventFactory(
+        is_public=False,
+        feature_flags={"show_widget_if_not_public": False},
+    )
+    submission = SubmissionFactory(event=event)
+
+    with scope(event=event):
+        assert is_submission_visible_via_widget(None, submission) is False

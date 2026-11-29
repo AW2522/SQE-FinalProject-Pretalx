@@ -122,7 +122,9 @@ const initMarkdown = (element) => {
     element.addEventListener("keydown", (e) => {
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "p") {
             e.preventDefault()
-            const unchecked = element.querySelector("input[type=radio][aria-controls]:not(:checked)")
+            const unchecked = element.querySelector(
+                "input[type=radio][aria-controls]:not(:checked)",
+            )
             if (unchecked) {
                 unchecked.checked = true
                 unchecked.dispatchEvent(new Event("change", { bubbles: true }))

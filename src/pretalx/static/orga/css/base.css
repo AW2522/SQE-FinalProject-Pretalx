@@ -481,7 +481,7 @@ nav.navbar,
       text-overflow: ellipsis;
       white-space: nowrap;
       font-size: 11px;
-      color: var(--color-text-softer);
+      color: var(--color-text);
     }
 
     .event-pill-search {
@@ -499,7 +499,7 @@ nav.navbar,
       padding: 0 4px;
       font-size: 11px;
       font-weight: 500;
-      color: var(--color-text-softest);
+      color: var(--color-text);
       background: var(--color-bg);
       border: 1px solid var(--color-border-softer);
       border-radius: 4px;
@@ -1292,3 +1292,32 @@ dialog#command-palette {
 #event-pill .event-pill-hint {
   color: #5f6b76;
 }
+
+
+/* SQE accessibility follow-up: contrast fixes for the organiser review UI. */
+.event-pill-meta,
+.event-pill-hint,
+#sidebar-toggle-collapse-label,
+.col-form-label .optional,
+.palette-section-label,
+.palette-row-meta,
+.palette-row-icon,
+.palette-row-hint,
+.palette-footer {
+  color: #4b5661 !important;
+}
+
+nav.navbar #event-pill .event-pill-meta,
+nav.navbar #event-pill .event-pill-hint {
+  color: #4b5661 !important;
+}
+
+aside.sidebar .sidebar-notification {
+  background: #7a3e00;
+  color: #ffffff;
+}
+
+#user-menu summary {
+  color: var(--color-text) !important;
+}
+

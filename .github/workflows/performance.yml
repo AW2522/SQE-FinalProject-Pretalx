@@ -1,0 +1,102 @@
+name: Member 3 Performance and Recovery
+
+on:
+  push:
+    branches: [member3-testing]
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tests/team/perf/**'
+      - 'scripts/get_organiser_session.mjs'
+      - '.github/workflows/performance.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      PRETALX_DATA_DIR: ${{ runner.temp }}/pretalx-performance-data
+      PRETALX_CONFIG_FILE: ${{ github.workspace }}/scripts/pretalx.sqe.cfg
+      BASE_URL: http://127.0.0.1:8000
+      ORGANISER_EMAIL: organiser@sqe.test
+      ORGANISER_PASSWORD: SqeTest-2026!
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: astral-sh/setup-uv@v5
+      - name: Install application and browser dependencies
+        run: |
+          uv sync --extra dev --inexact
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Seed isolated synthetic event
+        run: bash scripts/seed.sh
+      - name: Start Pretalx
+        run: |
+          bash scripts/start.sh > "$RUNNER_TEMP/pretalx-performance.log" 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent "$BASE_URL/sqe-conf/" >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/pretalx-performance.log"
+          exit 1
+      - name: Capture and mask an organiser session for k6
+        shell: bash
+        run: |
+          COOKIE="$(node scripts/get_organiser_session.mjs)"
+          test -n "$COOKIE"
+          echo "::add-mask::$COOKIE"
+          echo "SESSION_COOKIE=$COOKIE" >> "$GITHUB_ENV"
+      - name: Install k6
+        run: docker pull grafana/k6:latest
+      - name: Run four k6 workloads
+        run: |
+          mkdir -p reports/perf
+          set +e
+          overall=0
+          docker run --rm -v "$PWD:/work" -w /work -e BASE_URL -e SESSION_COOKIE grafana/k6:latest run -e VUS=1 -e DURATION=60s --summary-export=reports/perf/1vu-run1.json tests/team/perf/submissions-list.js; overall=$((overall | $?))
+          docker run --rm -v "$PWD:/work" -w /work -e BASE_URL -e SESSION_COOKIE grafana/k6:latest run -e VUS=1 -e DURATION=60s --summary-export=reports/perf/1vu-run2.json tests/team/perf/submissions-list.js; overall=$((overall | $?))
+          docker run --rm -v "$PWD:/work" -w /work -e BASE_URL -e SESSION_COOKIE grafana/k6:latest run -e VUS=5 -e DURATION=60s --summary-export=reports/perf/5vu-run1.json tests/team/perf/submissions-list.js; overall=$((overall | $?))
+          docker run --rm -v "$PWD:/work" -w /work -e BASE_URL -e SESSION_COOKIE grafana/k6:latest run -e VUS=5 -e DURATION=60s --summary-export=reports/perf/5vu-run2.json tests/team/perf/submissions-list.js; overall=$((overall | $?))
+          exit "$overall"
+      - name: Record runner metadata
+        if: always()
+        run: |
+          mkdir -p reports/perf
+          {
+            echo "commit=$GITHUB_SHA"
+            echo "timestamp=$(date -u +%FT%TZ)"
+            echo "runner=$(uname -a)"
+            echo "cpu=$(nproc)"
+            echo "memory=$(awk '/MemTotal/ {print $2 " kB"}' /proc/meminfo)"
+            echo "python=$(python --version 2>&1)"
+            echo "k6=grafana/k6:latest"
+          } > reports/perf/environment.txt
+      - name: Upload performance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: member3-performance-evidence
+          path: |
+            reports/perf/
+            ${{ runner.temp }}/pretalx-performance.log
+          if-no-files-found: warn

@@ -86,7 +86,7 @@ The submission is the shared record connecting both workflows.
 
 **Synthetic account password:** `SqeTest-2026!`
 
-Accounts are created by the existing `scripts/seed_data.py` seed process.
+Accounts and deterministic reviewer test proposals are created by the `scripts/seed_data.py` seed process. The seed creates proposal `AZQBYH` assigned to the reviewer and proposal `UNASGN` not assigned to the reviewer, and configures an active assignment-only review phase for repeatable access-control tests.
 
 ## Verification status
 

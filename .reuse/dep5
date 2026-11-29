@@ -1,0 +1,23 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Pretalx
+Source: https://github.com/pretalx/pretalx
+
+Files: docs/**
+       reports/**
+Copyright: 2026 The Pretalx project contributors
+License: CC0-1.0
+
+Files: .github/workflows/member3-tests.yml
+       .github/workflows/performance.yml
+       .github/workflows/zap-passive.yml
+       package.json
+       package-lock.json
+       playwright.config.ts
+       playwright.security.config.ts
+       playwright.zap.config.ts
+       tsconfig.json
+       scripts/**
+       tests/team/**
+       src/pretalx/static/cfp/css/submission-accessibility.css
+Copyright: 2026 The Pretalx project contributors
+License: AGPL-3.0-only

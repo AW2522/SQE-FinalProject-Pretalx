@@ -1,0 +1,4 @@
+defect_id,title,category,severity,priority,status,environment,found_on,requirement_id,risk_id,evidence_url,owner,target_date,resolution_pr
+WKN-API-01,Invalid submission state transition accepted by API,State machine,High,P1,Open,baseline-v1 live API,"docs/api-gate-check.md; docs/api-weaknesses.md",REQ-06,PR-02,docs/api-weaknesses.md,Member 1 / API owner,,Pending
+WKN-API-02,Unauthenticated state-change request returns 404 rather than 401,Authentication,Medium,P2,Open,baseline-v1 live API,"docs/api-gate-check.md; docs/api-weaknesses.md",REQ-07,PR-07,docs/api-weaknesses.md,Member 2 / API owner,,Pending
+WKN-API-03,Submission API accepts null or empty abstract and unbounded text fields,Input validation,Medium,P2,Open,baseline-v1 live API,docs/api-weaknesses.md,REQ-03,PR-03,docs/api-weaknesses.md,Member 2 / API owner,,Pending

@@ -1,0 +1,4 @@
+category,count,percentage,cumulative_percentage
+State machine,1,33.33,33.33
+Authentication,1,33.33,66.67
+Input validation,1,33.33,100.0

@@ -3,17 +3,15 @@
 State-Changing Operation Under Test:
   Transitioning a submission state from 'submitted' to 'accepted' with side effects.
 
-Test Scenario:
-  1. Inject dependency failure: Mock mail sender / database dependency raises an exception
-     before write completion.
-  2. Verify persisted state after failure: State remains 'submitted', no partial state mutation.
-  3. Restore dependency: Remove test double / restore normal execution.
-  4. Retry operation: Re-execute the state transition.
-  5. Assert final state: Submission is in 'accepted' state with zero duplicate records or corrupt logs.
+Test Scenarios:
+  1. Mail Dependency Failure: Mock notification service raises an exception during acceptance;
+     verifies atomic rollback, recovers dependency, retries, and asserts no duplicate records.
+  2. Database Write Failure: Injected database write outage (OperationalError) during save;
+     verifies persisted state remains submitted, restores save, retries, and asserts final state.
 """
 import pytest
 from unittest.mock import patch
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError, OperationalError, transaction
 from django_scopes import scopes_disabled
 
 from pretalx.submission.models import Submission
@@ -36,7 +34,7 @@ class TestFailureAndRecovery:
             assert submission.state == SubmissionStates.SUBMITTED
 
             # -------------------------------------------------------------
-            # Step 1: Inject simulated dependency failure (e.g. Mail/Notification raises)
+            # Step 1: Inject simulated dependency failure (Mail Service Down)
             # -------------------------------------------------------------
             with patch("pretalx.submission.domain.submission.send_state_mail", side_effect=RuntimeError("Dependency Unavailable: Mail Service Down")):
                 with pytest.raises(RuntimeError) as exc_info:
@@ -53,7 +51,6 @@ class TestFailureAndRecovery:
             # Step 2: Verify persisted state after failure
             # -------------------------------------------------------------
             submission.refresh_from_db()
-            # Because atomic transaction rolled back, state MUST NOT be corruptly set to ACCEPTED
             assert submission.state == SubmissionStates.SUBMITTED
             assert Submission.objects.filter(code=code).count() == 1
 
@@ -75,3 +72,42 @@ class TestFailureAndRecovery:
             assert submission.state == SubmissionStates.ACCEPTED
             final_count = Submission.objects.filter(code=code).count()
             assert final_count == 1, f"Expected exactly 1 submission, found {final_count} (duplicate detected!)"
+
+    def test_state_change_recovers_after_database_write_failure(
+        self, monkeypatch, synthetic_submission, synthetic_organiser
+    ):
+        """Injected database write outage recovery test."""
+        with scopes_disabled():
+            submission = synthetic_submission
+            submission_id = submission.pk
+            original_save = submission.save
+
+            def fail_state_write(*args, **kwargs):
+                raise OperationalError("injected database write outage")
+
+            monkeypatch.setattr(submission, "save", fail_state_write)
+
+            with pytest.raises(OperationalError, match="injected database write outage"):
+                set_submission_state(
+                    submission=submission,
+                    target_state=SubmissionStates.ACCEPTED,
+                    person=synthetic_organiser,
+                    force=True
+                )
+
+            persisted = Submission.objects.get(pk=submission_id)
+            assert persisted.state == SubmissionStates.SUBMITTED
+            assert Submission.objects.filter(pk=submission_id).count() == 1
+
+            monkeypatch.setattr(submission, "save", original_save)
+            submission.refresh_from_db()
+            set_submission_state(
+                submission=submission,
+                target_state=SubmissionStates.ACCEPTED,
+                person=synthetic_organiser,
+                force=True
+            )
+            submission.refresh_from_db()
+
+            assert submission.state == SubmissionStates.ACCEPTED
+            assert Submission.objects.filter(pk=submission_id).count() == 1

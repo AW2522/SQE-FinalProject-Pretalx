@@ -1,0 +1,97 @@
+name: Defect report
+description: Record a reproducible SQE defect with evidence and traceability.
+title: "[DEFECT] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "Log only reproducible defects or clearly labelled observations. Never include real user data, passwords, tokens or session cookies."
+  - type: input
+    id: defect_id
+    attributes:
+      label: Defect ID
+      placeholder: WKN-API-04
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and build
+      description: Commit SHA, OS, browser, database and test environment.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Numbered, minimal steps and synthetic test account role.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link CI run, screenshot, trace, response status or report. Redact secrets.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [Critical, High, Medium, Low]
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: [P1, P2, P3]
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options: [New, Open, Fixed, Retested, Closed, Reopened, Wontfix]
+    validations:
+      required: true
+  - type: dropdown
+    id: triage_decision
+    attributes:
+      label: Triage decision
+      options: [Fix, Defer, Reject, Needs reproduction]
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      placeholder: Validation / authorisation / state / usability / performance / accessibility
+    validations:
+      required: true
+  - type: input
+    id: requirement
+    attributes:
+      label: Requirement ID
+      placeholder: REQ-xx
+    validations:
+      required: true
+  - type: input
+    id: risk
+    attributes:
+      label: Risk ID
+      placeholder: PR-xx
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Owner
+    validations:
+      required: true
