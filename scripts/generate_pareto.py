@@ -1,8 +1,8 @@
-#!/usr/bin/env python3
 """Generate Pareto CSV and SVG from confirmed rows in the defect register."""
 from __future__ import annotations
 
 import csv
+import logging
 from collections import Counter
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -10,6 +10,7 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs" / "defect-register.csv"
 OUTPUT = ROOT / "reports" / "defects"
+LOGGER = logging.getLogger(__name__)
 
 
 def read_categories() -> Counter[str]:
@@ -35,17 +36,20 @@ def main() -> None:
     cumulative = 0
     for category, count in counts.most_common():
         cumulative += count
-        rows.append({
-            "category": category,
-            "count": count,
-            "percentage": round(count / total * 100, 2) if total else 0,
-            "cumulative_percentage": round(cumulative / total * 100, 2) if total else 0,
-        })
+        rows.append(
+            {
+                "category": category,
+                "count": count,
+                "percentage": round(count / total * 100, 2) if total else 0,
+                "cumulative_percentage": round(cumulative / total * 100, 2) if total else 0,
+            }
+        )
 
     with (OUTPUT / "pareto.csv").open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=[
-            "category", "count", "percentage", "cumulative_percentage"
-        ])
+        writer = csv.DictWriter(
+            stream,
+            fieldnames=["category", "count", "percentage", "cumulative_percentage"],
+        )
         writer.writeheader()
         writer.writerows(rows)
 
@@ -54,7 +58,7 @@ def main() -> None:
             '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="180">'
             '<rect width="100%" height="100%" fill="white"/>'
             '<text x="400" y="90" text-anchor="middle" font-size="20">'
-            'No confirmed defect data available</text></svg>'
+            "No confirmed defect data available</text></svg>"
         )
     else:
         width, height = 900, 520
@@ -77,7 +81,8 @@ def main() -> None:
                 f'text-anchor="middle" font-size="12">{escape(item["category"])}</text>'
             )
             points.append(
-                f'{x + bar_w / 2:.1f},{top + chart_h - item["cumulative_percentage"] / 100 * chart_h:.1f}'
+                f'{x + bar_w / 2:.1f},'
+                f'{top + chart_h - item["cumulative_percentage"] / 100 * chart_h:.1f}'
             )
         svg = (
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
@@ -86,14 +91,16 @@ def main() -> None:
             f'<line x1="{left}" y1="{top + chart_h}" x2="{left + chart_w}" y2="{top + chart_h}" stroke="#333"/>'
             f'{"".join(bars)}'
             f'<polyline points="{" ".join(points)}" fill="none" stroke="#d97706" stroke-width="3"/>'
-            '<text x="450" y="500" text-anchor="middle" font-size="13">Category (counts and cumulative percentage)</text>'
-            '</svg>'
+            '<text x="450" y="500" text-anchor="middle" font-size="13">'
+            "Category (counts and cumulative percentage)</text>"
+            "</svg>"
         )
     (OUTPUT / "pareto.svg").write_text(svg, encoding="utf-8")
-    print(f"Processed {total} confirmed defect record(s).")
-    print(f"CSV: {OUTPUT / 'pareto.csv'}")
-    print(f"SVG: {OUTPUT / 'pareto.svg'}")
+    LOGGER.info("Processed %s confirmed defect record(s).", total)
+    LOGGER.info("CSV: %s", OUTPUT / "pareto.csv")
+    LOGGER.info("SVG: %s", OUTPUT / "pareto.svg")
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
     main()
