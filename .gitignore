@@ -123,3 +123,7 @@ screens/
 .data/
 reports/tmp/
 !scripts/pretalx.sqe.cfg
+
+# Playwright generated output
+reports/playwright/html/
+reports/playwright/test-results/
