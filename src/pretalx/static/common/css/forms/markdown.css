@@ -13,11 +13,11 @@
     align-items: center;
     border-bottom: 1px solid #ced4da;
   }
-  .markdown-nav[role="tablist"] {
+  .markdown-nav[role="radiogroup"] {
     margin-bottom: 0;
     border-bottom: none;
     flex-shrink: 0;
-    input[type="radio"][role="tab"] {
+    input[type="radio"] {
       &:checked + label {
         border-bottom-color: var(--color-primary);
       }

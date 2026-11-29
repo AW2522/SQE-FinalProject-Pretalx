@@ -1,0 +1,438 @@
+{
+  "url": "http://localhost:8000/sqe-conf/submit/Cv8jpz/info/",
+  "generatedAt": "2026-11-29T06:31:33.478Z",
+  "violationCount": 2,
+  "violations": [
+    {
+      "id": "aria-allowed-role",
+      "impact": "minor",
+      "tags": [
+        "cat.aria",
+        "best-practice"
+      ],
+      "description": "Ensure role attribute has an appropriate value for the element",
+      "help": "ARIA role should be appropriate for the element",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-role?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "aria-allowed-role",
+              "data": [
+                "textbox"
+              ],
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role textbox is not allowed for given element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "minor",
+          "html": "<input type=\"search\" class=\"choices__input choices__input--cloned\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" role=\"textbox\" aria-autocomplete=\"list\" aria-label=\"Additional speakers\nOptional\" style=\"min-width: 1ch; width: 1ch;\">",
+          "target": [
+            ".choices__input--cloned"
+          ],
+          "failureSummary": "Fix any of the following:\n  ARIA role textbox is not allowed for given element"
+        }
+      ]
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#ffffff",
+                "bgColor": "#f0f1f3",
+                "contrastRatio": 1.13,
+                "fontSize": "30.0pt (40px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<body data-datetimeformat=\"YYYY-MM-DD HH:mm:ss\" data-localtime-format=\"{time} ({timezone})\" data-localtime-label=\"Your local time:\" data-dateformat=\"YYYY-MM-DD\" data-datetimelocale=\"en\" data-pretalx-logged-in=\"true\" data-shortdateformat=\"Y-m-d\">",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 1.13 (foreground color: #ffffff, background color: #f0f1f3, font size: 30.0pt (40px), font weight: normal). Expected contrast ratio of 3:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<a class=\"no-underline\" href=\"/sqe-conf/\"> SQE Test Conference </a>",
+          "target": [
+            ".no-underline"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #ffffff, background color: #f0f1f3, font size: 30.0pt (40px), font weight: normal). Expected contrast ratio of 3:1"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#ffffff",
+                "bgColor": "#f0f1f3",
+                "contrastRatio": 1.13,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<body data-datetimeformat=\"YYYY-MM-DD HH:mm:ss\" data-localtime-format=\"{time} ({timezone})\" data-localtime-label=\"Your local time:\" data-dateformat=\"YYYY-MM-DD\" data-datetimelocale=\"en\" data-pretalx-logged-in=\"true\" data-shortdateformat=\"Y-m-d\">",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 1.13 (foreground color: #ffffff, background color: #f0f1f3, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<summary aria-haspopup=\"menu\">Speaker Account <i class=\"fa fa-caret-down ml-1\" aria-hidden=\"true\"></i></summary>",
+          "target": [
+            "summary"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #ffffff, background color: #f0f1f3, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#3aa57c",
+                "bgColor": "#ffffff",
+                "contrastRatio": 3.06,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "bold",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"card\" id=\"main-card\">",
+                  "target": [
+                    "#main-card"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 3.06 (foreground color: #3aa57c, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<div class=\"step-label\">General</div>",
+          "target": [
+            ".step-current > .step-label"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.06 (foreground color: #3aa57c, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#8a939c",
+                "bgColor": "#ffffff",
+                "contrastRatio": 3.11,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"card\" id=\"main-card\">",
+                  "target": [
+                    "#main-card"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 3.11 (foreground color: #8a939c, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<div class=\"step-label\">Profile</div>",
+          "target": [
+            ".step-tbd.step:nth-child(2) > .step-label"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a939c, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#8a939c",
+                "bgColor": "#ffffff",
+                "contrastRatio": 3.11,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"card\" id=\"main-card\">",
+                  "target": [
+                    "#main-card"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 3.11 (foreground color: #8a939c, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<div class=\"step-label\">Done!</div>",
+          "target": [
+            ".step-tbd.step:nth-child(3) > .step-label"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a939c, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#8a939c",
+                "bgColor": "#ffffff",
+                "contrastRatio": 3.11,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"card\" id=\"main-card\">",
+                  "target": [
+                    "#main-card"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 3.11 (foreground color: #8a939c, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"optional\">Optional</span>",
+          "target": [
+            ".col-form-label.col-md-3[for=\"id_description\"] > .optional"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a939c, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#8a939c",
+                "bgColor": "#ffffff",
+                "contrastRatio": 3.11,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"card\" id=\"main-card\">",
+                  "target": [
+                    "#main-card"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 3.11 (foreground color: #8a939c, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"optional\">Optional</span>",
+          "target": [
+            ".col-form-label.col-md-3[for=\"id_notes\"] > .optional"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a939c, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#8a939c",
+                "bgColor": "#ffffff",
+                "contrastRatio": 3.11,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"card\" id=\"main-card\">",
+                  "target": [
+                    "#main-card"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 3.11 (foreground color: #8a939c, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"optional\">Optional</span>",
+          "target": [
+            ".col-form-label.col-md-3[for=\"id_image\"] > .optional"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a939c, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#8a939c",
+                "bgColor": "#ffffff",
+                "contrastRatio": 3.11,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"file-input\">",
+                  "target": [
+                    ".file-input"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 3.11 (foreground color: #8a939c, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<output data-empty-text=\"No file selected\" class=\"file-input-filename\" for=\"id_image\">No file selected</output>",
+          "target": [
+            "output"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a939c, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#8a939c",
+                "bgColor": "#ffffff",
+                "contrastRatio": 3.11,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"card\" id=\"main-card\">",
+                  "target": [
+                    "#main-card"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 3.11 (foreground color: #8a939c, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"optional\">Optional</span>",
+          "target": [
+            "label[for=\"id_additional_speaker\"] > .optional"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.11 (foreground color: #8a939c, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#ffffff",
+                "bgColor": "#3aa57c",
+                "contrastRatio": 3.06,
+                "fontSize": "15.0pt (20px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<button class=\"btn btn-block btn-success btn-lg\" name=\"action\" value=\"submit\">Continue »</button>",
+                  "target": [
+                    ".btn-block"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 3.06 (foreground color: #ffffff, background color: #3aa57c, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"btn btn-block btn-success btn-lg\" name=\"action\" value=\"submit\">Continue »</button>",
+          "target": [
+            ".btn-block"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.06 (foreground color: #ffffff, background color: #3aa57c, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    }
+  ],
+  "passes": 40,
+  "incomplete": 1
+}

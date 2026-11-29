@@ -174,6 +174,10 @@ const initSpeakerSearch = (select) => {
         removeItemLabelText: "×",
         removeItemIconText: "×",
         maxItemText: "",
+        callbackOnInit: function () {
+            const input = this.input?.element
+            if (input?.type === "search") input.setAttribute("role", "searchbox")
+        },
         callbackOnCreateTemplates: () => ({
             choice: (...args) => {
                 const element = Choices.defaults.templates.choice(...args)
@@ -207,7 +211,7 @@ const initSpeakerSearch = (select) => {
             },
         }),
     })
-    const searchInput = select.parentElement.parentElement.querySelector("input")
+
 
     const serializeEntry = (item) => {
         const entry = {

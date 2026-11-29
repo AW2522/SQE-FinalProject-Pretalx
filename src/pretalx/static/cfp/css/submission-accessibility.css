@@ -1,0 +1,25 @@
+/*
+ * Accessibility improvements for the speaker submission workflow.
+ */
+
+form .btn-success {
+  color: #1a1d1f;
+}
+
+#submission-steps .step-label {
+  color: #5f6b76;
+}
+
+#submission-steps .step-current > .step-label {
+  color: #1a1d1f;
+}
+
+form .optional,
+form output {
+  color: #5f6b76 !important;
+}
+
+a.no-underline,
+summary {
+  color: #1a1d1f !important;
+}

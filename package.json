@@ -1,0 +1,33 @@
+{
+  "name": "sqe-finalproject-pretalx",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test",
+    "test:report": "playwright show-report reports/playwright/html"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AW2522/SQE-FinalProject-Pretalx.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "AGPL-3.0-only",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AW2522/SQE-FinalProject-Pretalx/issues"
+  },
+  "homepage": "https://github.com/AW2522/SQE-FinalProject-Pretalx#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

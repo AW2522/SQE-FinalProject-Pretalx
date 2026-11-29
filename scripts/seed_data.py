@@ -3,15 +3,17 @@
 Run through scripts/seed.sh (which sets PRETALX_DATA_DIR and runs `manage.py shell`).
 Idempotent: safe to run twice. Synthetic data only.
 """
+# ruff: noqa: INP001, S105
+
 import datetime as dt
 
-from django.utils.timezone import now
+from django.utils.timezone import localdate, now
 from django_scopes import scopes_disabled
 
 from pretalx.event.domain.event import initialise_event
 from pretalx.event.models import Event, Organiser, Team
-from pretalx.person.models import User
 from pretalx.person.enums import EmailVerificationState
+from pretalx.person.models import User
 
 PASSWORD = "SqeTest-2026!"
 ACCOUNTS = {
@@ -45,7 +47,7 @@ with scopes_disabled():
     )
     event = Event.objects.filter(slug="sqe-conf").first()
     if event is None:
-        today = dt.date.today()
+        today = localdate()
         event = Event.objects.create(
             name="SQE Test Conference",
             slug="sqe-conf",
@@ -65,23 +67,27 @@ with scopes_disabled():
     orga_team, _ = Team.objects.get_or_create(
         organiser=organiser,
         name="Organisers",
-        defaults=dict(
-            all_events=True,
-            can_change_submissions=True,
-            can_change_event_settings=True,
-            can_change_organiser_settings=True,
-            can_change_teams=True,
-            can_create_events=True,
-        ),
+        defaults={
+            "all_events": True,
+            "can_change_submissions": True,
+            "can_change_event_settings": True,
+            "can_change_organiser_settings": True,
+            "can_change_teams": True,
+            "can_create_events": True,
+        },
     )
     orga_team.members.add(orga_user)
     review_team, _ = Team.objects.get_or_create(
         organiser=organiser,
         name="Reviewers",
-        defaults=dict(all_events=True, is_reviewer=True, can_change_submissions=False),
+        defaults={
+            "all_events": True,
+            "is_reviewer": True,
+            "can_change_submissions": False,
+        },
     )
     review_team.members.add(reviewer_user)
 
-print("Seeded event 'sqe-conf' with accounts:")
+print("Seeded event 'sqe-conf' with accounts:")  # noqa: T201 -- Seed command reports the generated test accounts.
 for role, (email, _name) in ACCOUNTS.items():
-    print(f"  {role:10s} {email}  password: {PASSWORD}")
+    print(f"  {role:10s} {email}")  # noqa: T201 -- Seed command reports the generated test accounts.

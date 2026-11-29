@@ -1,0 +1,43 @@
+{
+  "url": "http://localhost:8000/sqe-conf/submit/Z73zt8/info/",
+  "generatedAt": "2026-11-29T09:38:47.692Z",
+  "violationCount": 1,
+  "violations": [
+    {
+      "id": "aria-allowed-role",
+      "impact": "minor",
+      "tags": [
+        "cat.aria",
+        "best-practice"
+      ],
+      "description": "Ensure role attribute has an appropriate value for the element",
+      "help": "ARIA role should be appropriate for the element",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-role?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "aria-allowed-role",
+              "data": [
+                "textbox"
+              ],
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role textbox is not allowed for given element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "minor",
+          "html": "<input type=\"search\" class=\"choices__input choices__input--cloned\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" role=\"textbox\" aria-autocomplete=\"list\" aria-label=\"Additional speakers\nOptional\" style=\"min-width: 1ch; width: 1ch;\">",
+          "target": [
+            ".choices__input--cloned"
+          ],
+          "failureSummary": "Fix any of the following:\n  ARIA role textbox is not allowed for given element"
+        }
+      ]
+    }
+  ],
+  "passes": 40,
+  "incomplete": 1
+}
