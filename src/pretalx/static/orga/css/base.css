@@ -1316,7 +1316,3 @@ dialog#command-palette {
   color: var(--color-text) !important;
 }
 
-/* Choices owns listbox semantics; do not force an invalid textbox role. */
-.choices__input--cloned[role="textbox"] {
-  /* The JavaScript initializer removes the invalid explicit role. */
-}
