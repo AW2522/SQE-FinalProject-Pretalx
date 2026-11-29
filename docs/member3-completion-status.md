@@ -54,3 +54,16 @@ The first PR validation run exposed repository-level issues that were corrected 
 - The full Pretalx test matrix reported 7,015 passing tests but failed the strict 100% coverage gate because two existing branches were uncovered: the agenda widget-visibility rule and API-version exception translation. Regression tests were added for both. Those tests have not yet been confirmed by a completed CI run.
 
 A later validation attempt completed the licensing check and frontend lint successfully. Its test and packaging jobs were cancelled when the branch was updated; the code-style job still reported formatting/lint issues at the earlier commit. The fixes above were committed after that run. Do not treat those earlier failures or cancelled jobs as evidence of a passing final build. A fresh complete CI result is still required.
+
+
+## Follow-up implementation (29 November 2026)
+
+The following additional deliverables were committed after the original tracker snapshot:
+
+- `docs/use-cases.md`: Member 3's two use cases, each with two alternative and two exception flows, plus explicit handoff guidance for Members 1 and 2. The document distinguishes specified flows from flows whose automation assertions still need verification.
+- `.github/ISSUE_TEMPLATE/defect.yml`: structured defect intake including environment, reproduction, evidence, severity, priority, status, triage decision, category, requirement and risk.
+- `tests/team/perf/test_recovery.py`: database-write failure injection at the submission-state persistence boundary; asserts the submitted state remains persisted after the injected failure, retries after restoring the save operation, and asserts one record with the accepted state.
+- `.github/workflows/tests.yml`: runs the Member 3 recovery test in the existing SQLite/PostgreSQL CI matrix.
+- `docs/defect-summary.md`: current evidence-backed defect register, triage status and explicit RCA limitations.
+
+These are implementation additions, not pass evidence. The recovery test must pass in the new CI run. The two-major-defect RCA requirement remains blocked because the current evidence supports only one High-severity defect and the observations have not been independently reproduced. GitHub severity/priority/status/category labels still need to be created using repository label administration. The shared-sheet registration screenshot is still external.
