@@ -1,4 +1,5 @@
 """Wait for ZAP passive scanning to finish and export evidence reports."""
+
 from __future__ import annotations
 
 import json
@@ -21,7 +22,7 @@ def api(path: str, params: dict[str, str] | None = None) -> bytes:
     url = f"{ZAP}{path}?{urllib.parse.urlencode(query)}"
     if urllib.parse.urlsplit(url).scheme not in {"http", "https"}:
         raise ValueError("ZAP API URL must use HTTP or HTTPS.")
-    request = urllib.request.Request(url, headers={"Accept": "application/json"})
+    request = urllib.request.Request(url, headers={"Accept": "application/json"})  # noqa: S310
     with urllib.request.urlopen(request, timeout=30) as response:  # noqa: S310
         return response.read()
 
@@ -46,9 +47,7 @@ def main() -> None:
             {"baseurl": TARGET, "start": "0", "count": "9999"},
         )
     )
-    (OUTPUT / "alerts.json").write_text(
-        json.dumps(alerts, indent=2), encoding="utf-8"
-    )
+    (OUTPUT / "alerts.json").write_text(json.dumps(alerts, indent=2), encoding="utf-8")
     (OUTPUT / "report.html").write_bytes(api("/OTHER/core/other/htmlreport/"))
     version = json.loads(api("/JSON/core/view/version/"))
     summary = {
