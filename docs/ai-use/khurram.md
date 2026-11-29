@@ -13,7 +13,6 @@ AI assistance was used to help understand the Software Quality Engineering proje
 - Helped identify the distinction between reviewer and organiser permissions from the existing project documentation.
 
 ## Human review and verification
-## Human review and verification
 
 The project repository documentation and seed configuration were reviewed to check the workflow descriptions and test-account roles.
 
