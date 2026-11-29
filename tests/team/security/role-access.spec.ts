@@ -34,4 +34,13 @@ test.describe('Security: role-based access control', () => {
     expect(response?.status()).toBe(200);
     await expect(reviewerPage.locator('#edit-review')).toBeVisible();
   });
+  test('SEC-05: reviewer cannot access an unassigned proposal', async ({
+    reviewerPage,
+  }) => {
+    const response = await reviewerPage.goto(
+      '/orga/event/sqe-conf/submissions/UNASGN/reviews/'
+    );
+
+    expect([403, 404]).toContain(response?.status());
+  });
 });
