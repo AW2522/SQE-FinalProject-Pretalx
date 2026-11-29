@@ -7,8 +7,9 @@ from unittest.mock import patch
 
 SCRIPT = Path(__file__).resolve().parents[3] / "scripts" / "generate_pareto.py"
 SPEC = importlib.util.spec_from_file_location("generate_pareto", SCRIPT)
+if SPEC is None or SPEC.loader is None:
+    raise RuntimeError("Unable to load the Pareto generator test module.")
 MODULE = importlib.util.module_from_spec(SPEC)
-assert SPEC and SPEC.loader
 SPEC.loader.exec_module(MODULE)
 
 
@@ -22,11 +23,15 @@ class ParetoGeneratorTests(unittest.TestCase):
                 encoding="utf-8",
             )
             output = root / "reports"
-            with patch.object(MODULE, "SOURCE", source), patch.object(MODULE, "OUTPUT", output):
+            with (
+                patch.object(MODULE, "SOURCE", source),
+                patch.object(MODULE, "OUTPUT", output),
+            ):
                 MODULE.main()
-            self.assertIn("No confirmed defect data", (output / "pareto.svg").read_text())
+            svg = (output / "pareto.svg").read_text()
+            assert "No confirmed defect data" in svg
             with (output / "pareto.csv").open(newline="", encoding="utf-8") as stream:
-                self.assertEqual(list(csv.DictReader(stream)), [])
+                assert list(csv.DictReader(stream)) == []
 
     def test_confirmed_rows_are_sorted_and_cumulative(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -41,13 +46,19 @@ class ParetoGeneratorTests(unittest.TestCase):
                 encoding="utf-8",
             )
             output = root / "reports"
-            with patch.object(MODULE, "SOURCE", source), patch.object(MODULE, "OUTPUT", output):
+            with (
+                patch.object(MODULE, "SOURCE", source),
+                patch.object(MODULE, "OUTPUT", output),
+            ):
                 MODULE.main()
             with (output / "pareto.csv").open(newline="", encoding="utf-8") as stream:
                 rows = list(csv.DictReader(stream))
-            self.assertEqual([row["category"] for row in rows], ["Security", "Usability"])
-            self.assertEqual([row["count"] for row in rows], ["2", "1"])
-            self.assertEqual([row["cumulative_percentage"] for row in rows], ["66.67", "100.0"])
+            categories = [row["category"] for row in rows]
+            counts = [row["count"] for row in rows]
+            cumulative = [row["cumulative_percentage"] for row in rows]
+            assert categories == ["Security", "Usability"]
+            assert counts == ["2", "1"]
+            assert cumulative == ["66.67", "100.0"]
 
 
 if __name__ == "__main__":
