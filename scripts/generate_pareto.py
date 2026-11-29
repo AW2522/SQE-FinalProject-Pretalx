@@ -1,4 +1,5 @@
 """Generate Pareto CSV and SVG from confirmed rows in the defect register."""
+
 from __future__ import annotations
 
 import csv
@@ -41,7 +42,7 @@ def main() -> None:
                 "category": category,
                 "count": count,
                 "percentage": round(count / total * 100, 2) if total else 0,
-                "cumulative_percentage": round(cumulative / total * 100, 2) if total else 0,
+                "cumulative_percentage": (round(cumulative / total * 100, 2) if total else 0),
             }
         )
 
@@ -81,15 +82,15 @@ def main() -> None:
                 f'text-anchor="middle" font-size="12">{escape(item["category"])}</text>'
             )
             points.append(
-                f'{x + bar_w / 2:.1f},'
-                f'{top + chart_h - item["cumulative_percentage"] / 100 * chart_h:.1f}'
+                f"{x + bar_w / 2:.1f},"
+                f"{top + chart_h - item['cumulative_percentage'] / 100 * chart_h:.1f}"
             )
         svg = (
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
             '<rect width="100%" height="100%" fill="white"/>'
             '<text x="450" y="28" text-anchor="middle" font-size="20">Defect Pareto Analysis</text>'
             f'<line x1="{left}" y1="{top + chart_h}" x2="{left + chart_w}" y2="{top + chart_h}" stroke="#333"/>'
-            f'{"".join(bars)}'
+            f"{''.join(bars)}"
             f'<polyline points="{" ".join(points)}" fill="none" stroke="#d97706" stroke-width="3"/>'
             '<text x="450" y="500" text-anchor="middle" font-size="13">'
             "Category (counts and cumulative percentage)</text>"
