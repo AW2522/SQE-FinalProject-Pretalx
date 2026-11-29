@@ -94,11 +94,11 @@ The assessment focuses on authentication, authorisation, API access, session con
 
 **Evidence:** Playwright test SEC-04; expected HTTP 200 and visible review control; test passed in the recorded run.
 
-**Impact:** The test confirms access to an assigned proposal. It does not prove that unassigned proposals are denied.
+**Impact:** The assigned-proposal test confirms allowed access. A separate SEC-05 test now targets the unassigned proposal.
 
-**Recommended correction:** Add a Playwright test that verifies an unassigned reviewer cannot access a proposal when assignment restrictions apply. This remains pending because a suitable unassigned proposal fixture has not been established.
+**Additional verification:** SEC-05 now attempts to open the deterministic unassigned proposal `UNASGN` during an active assignment-only review phase and expects HTTP 403 or 404. The test and fixture are committed; execution remains pending.
 
-**Assessment:** Assigned-proposal access verified; unassigned-proposal denial remains unverified.
+**Assessment:** Assigned-proposal access passed in the earlier run. Unassigned-proposal denial is implemented in SEC-05 but awaits a fresh CI result.
 
 ### SEC-F06 — Python Dependency Audit
 
@@ -143,7 +143,7 @@ The local Django cookie settings were inspected. The session cookie has HttpOnly
 
 The dependency audit found no known vulnerabilities among 142 audited packages. The local Pretalx development package was skipped.
 
-A ZAP passive-scan workflow and proxy configuration have been added, but the workflow has not yet produced a verified report. The unassigned-reviewer denial also requires an additional automated test.
+A ZAP passive-scan workflow and proxy configuration have been added, but the workflow has not yet produced a verified report. The SEC-05 unassigned-reviewer denial test requires a fresh CI execution.
 
 The assessment is partially complete. SEC-05 is implemented but awaits execution. The ZAP workflow is implemented but awaits a generated and reviewed report. Production cookie configuration still requires deployment confirmation.
 
