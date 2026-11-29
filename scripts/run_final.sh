@@ -41,9 +41,10 @@ echo "    Token: ${API_TOKEN:0:8}..."
 
 echo "==> Starting server..."
 set +e
+export PYTHONUNBUFFERED=1
 $MANAGE runserver 127.0.0.1:8000 --noreload > reports/e2e/server.log 2>&1 &
 SERVER_PID=$!
-for i in $(seq 1 25); do
+for i in $(seq 1 120); do
   curl -s -o /dev/null -w "%{http_code}" "$BASE_URL/orga/login/" 2>/dev/null | grep -qE "^(200|302)" && { echo "    Server up (${i}s)"; break; }
   sleep 1
 done

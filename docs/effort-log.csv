@@ -1,6 +1,8 @@
 Date,Member,Roll_Number,Task_ID,Activity,Hours,Notes
 2026-11-26,Jehangir Ahmed,,T1.1,"Baseline setup, scripts, seed data, API gate check",4.0,Committed baseline-v1 (f5dd332a6)
 2026-11-28,Muhammad Abdul Wadood,24i-3055,T2.1,"Read pretalx source; authored requirements, business rules, state diagram, decision tables, test basis",3.0,Confirmed scope-proposal.md with Member 1
-2026-11-28,Muhammad Abdul Wadood,24i-3055,T2.2,"Authored api/openapi.yaml for submission & review workflows",1.5,Pending live server validation
+2026-11-28,Muhammad Abdul Wadood,24i-3055,T2.2,"Authored api/openapi.yaml for submission & review workflows and ran validator",1.5,Validated OPENAPI_VALID_OK
+2026-11-28,Muhammad Abdul Wadood,24i-3055,T2.3,"Built OpenAPI EP & 3-point BVA generator and two-constraint regeneration demo",2.0,Generated SubmissionCreateRequest.json (51) & SubmissionPatchRequest.json (43)
 2026-11-28,Muhammad Abdul Wadood,24i-3055,T2.5,"Authored test-plan.md, estimation.csv, risk-register.csv, traceability.csv, week-1.md",2.5,Initial v1 planning baseline
-2026-11-29,Muhammad Abdul Wadood,24i-3055,T2.2/T2.3/T2.4,"Validated OpenAPI against live server, regenerated EP/BVA data, ran 106 API tests (106 passed) & wrote api-coverage/weaknesses",4.0,Generated reports/api/report.html and junit.xml
+2026-11-29,Muhammad Abdul Wadood,24i-3055,T2.4,"Live-server OpenAPI validation, ran 106 API tests (106 passed) & wrote api-coverage/weaknesses",3.5,Generated reports/api/report.html and junit.xml
+2026-11-29,Muhammad Abdul Wadood,24i-3055,T2.6,"Authored UC-M2a/UC-M2b specs, Playwright E2E suite (10 tests), debugging, live run & final report",3.5,Updated traceability defect linkage and Member 2 deliverables report

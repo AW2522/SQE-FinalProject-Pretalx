@@ -54,7 +54,7 @@ def _speaker_submission_url(code: str) -> str:
 
 
 def _speaker_withdraw_url(code: str) -> str:
-    return f"{BASE_URL}/{EVENT_SLUG}/me/submissions/{code}/withdraw/"
+    return f"{BASE_URL}/{EVENT_SLUG}/me/submissions/{code}/withdraw"
 
 
 def _speaker_submission_list_url() -> str:
@@ -254,9 +254,14 @@ def test_withdraw_option_absent_for_rejected(speaker_context, api_headers):
         page.goto(_speaker_submission_url(code))
         page.wait_for_load_state("networkidle")
 
+        # Positive control: verify the speaker's actual submission page loaded (not 404)
+        page_text = page.content()
+        assert "Reject No-Withdraw TC-M2a-05" in page_text, \
+            f"Expected submission page to load for speaker, got title={page.title()!r}"
+
         # Withdraw button/link must NOT be visible
         withdraw_btn = page.locator(
-            "a:has-text('Withdraw'), button:has-text('Withdraw')"
+            "a[href*='withdraw'], a:has-text('Withdraw'), button:has-text('Withdraw')"
         )
         assert withdraw_btn.count() == 0 or not withdraw_btn.first.is_visible(), \
             "Withdraw option should not be visible for a rejected submission"

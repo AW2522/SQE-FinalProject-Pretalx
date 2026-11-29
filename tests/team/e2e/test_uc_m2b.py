@@ -66,11 +66,11 @@ def _click_state_action(page, action_class: str, action_word: str) -> None:
     full_url = href if href.startswith("http") else f"{BASE_URL}{href}"
     page.goto(full_url)
     page.wait_for_load_state("networkidle")
-    # Submit confirmation form — wait for button to be visible then click
+    # Submit confirmation form — target visible submit button in main/submit-group (not hidden navbar buttons)
     confirm_btn = page.locator(
-        "button[type='submit'], input[type='submit'], "
-        f"button:has-text('{action_word.capitalize()}'), "
-        "button:has-text('Confirm'), button:has-text('Yes')"
+        ".submit-group button[type='submit']:visible, "
+        "main button[type='submit']:visible, "
+        "button:has-text('Do it'):visible"
     ).first
     confirm_btn.wait_for(state="visible", timeout=10000)
     confirm_btn.click()
@@ -217,20 +217,24 @@ def test_reviewer_cannot_change_state(reviewer_context, api_headers):
         )
 
         accept_btn = page.locator(
-            "a:has-text('Accept'), button:has-text('Accept'), input[value='Accept']"
+            "a.submission-state-accepted, a[href*='/accept'], button:has-text('Accept')"
         )
         reject_btn = page.locator(
-            "a:has-text('Reject'), button:has-text('Reject'), input[value='Reject']"
+            "a.submission-state-rejected, a[href*='/reject'], button:has-text('Reject')"
         )
 
         if not is_redirected:
-            # Must not have Accept / Reject controls
-            accept_visible = accept_btn.count() > 0 and accept_btn.first.is_visible()
-            reject_visible = reject_btn.count() > 0 and reject_btn.first.is_visible()
-            assert not accept_visible, \
-                "Reviewer should not see Accept button on submission detail"
-            assert not reject_visible, \
-                "Reviewer should not see Reject button on submission detail"
+            # Positive control: reviewer actually loaded the submission page (not 404)
+            assert "Reviewer Block TC-M2b-04" in page.content(), \
+                f"Expected submission page for reviewer, got title={status!r}"
+            assert accept_btn.count() == 0, \
+                "Reviewer should not have Accept state-change link on submission detail"
+            assert reject_btn.count() == 0, \
+                "Reviewer should not have Reject state-change link on submission detail"
+
+        # Verify persisted state remains unchanged
+        api_data = _api_get_submission(code, api_headers)
+        assert api_data["state"] == "submitted"
 
     finally:
         page.close()
