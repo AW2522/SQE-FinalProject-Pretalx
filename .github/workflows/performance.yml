@@ -1,6 +1,8 @@
 name: Member 3 Performance and Recovery
 
 on:
+  push:
+    branches: [member3-testing]
   workflow_dispatch:
   pull_request:
     branches: [main]
