@@ -55,6 +55,7 @@ jobs:
       - name: Start Pretalx
         run: |
           bash scripts/start.sh > "$RUNNER_TEMP/pretalx-server.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/pretalx-server.pid"
           for attempt in $(seq 1 60); do
             if curl --fail --silent "$BASE_URL/sqe-conf/" >/dev/null; then exit 0; fi
             sleep 2
@@ -65,6 +66,11 @@ jobs:
         run: npx playwright test --config=playwright.security.config.ts
       - name: Run speaker, organiser, reviewer and usability workflows
         run: npx playwright test --config=playwright.config.ts
+      - name: Verify server restart recovery
+        env:
+          PRETALX_SERVER_PID_FILE: ${{ runner.temp }}/pretalx-server.pid
+          PRETALX_RECOVERY_LOG: ${{ runner.temp }}/pretalx-recovery.log
+        run: bash scripts/check_recovery.sh
       - name: Test defect Pareto generator
         run: |
           python -m unittest discover -s tests/team/defects -p 'test_*.py' -v
