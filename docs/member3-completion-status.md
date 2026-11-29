@@ -36,7 +36,7 @@ The following artefacts were read from the original repository branch `wadood-me
 
 ## Remaining external/team dependencies
 
-- The original repository's PR branch is read-only to this integration; changes are committed to the personal fork branch used by PR #12. The PR must be reviewed/merged by the original repository maintainers.
+- The original repository's `member3-testing` branch and PR #12 are not writable through the connected GitHub integration (GitHub returns 403 `Resource not accessible by integration`). The new work is committed to the personal fork branch `k-naveed:member3-testing`; it is not yet included in original PR #12. Creating a new PR from the fork to the original repository is also blocked by the same integration permission error.
 - The shared registration sheet screenshot/record is not present in the GitHub repository and must be supplied by the team.
 - ZAP and Playwright workflows must execute in GitHub Actions; the repository integration has not returned successful run artifacts yet.
 - k6 requires an authenticated organiser session cookie and four measured runs; no cookie or performance numbers are committed.
