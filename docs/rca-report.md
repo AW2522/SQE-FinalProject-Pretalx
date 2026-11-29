@@ -68,3 +68,20 @@
 ## RCA limitations
 
 These analyses use root causes documented by Member 2 and source references in the shared project artefacts. They are evidence-based desk RCAs, not independent reproductions by Member 3. Defects remain open pending owner review and fix verification. Only WKN-API-01 is High severity; WKN-API-02 and WKN-API-03 are Medium and are not relabelled as major.
+
+## Fishbone evidence review
+
+The categories below separate evidence in Member 2's source report from factors for which no evidence was supplied. "Not evidenced" means no conclusion is drawn; it is not an assertion that the factor played no role.
+
+| Fishbone category | WKN-API-01 | WKN-API-02 | WKN-API-03 |
+|---|---|---|---|
+| People | Not evidenced | Not evidenced | Not evidenced |
+| Process | Transition invariants are not enforced at the shared domain mutation boundary | Authentication is not enforced before object lookup on the mutating action path | Conditional required-field validation is incomplete at the serializer boundary |
+| Technology | Domain state setter has no allowed-transition map; API action calls it directly | User-filtered queryset lookup can raise 404 before authentication rejection | Serializer permits blank/null values; selected model fields lack agreed upper bounds |
+| Environment | Not evidenced | Not evidenced | Not evidenced |
+| Measurement | Gate probe recorded rejected → confirmed returning HTTP 200 | Gate probe recorded anonymous request returning HTTP 404 | API weakness report records null/empty abstract accepted with HTTP 201 |
+| Requirements | REQ-06 / BR-03 require valid state changes; PR-02 is Critical | REQ-07 / BR-04 require role/auth enforcement; PR-07 is High | REQ-03 / BR-01 require field validation; PR-03 is High |
+
+## Major-RCA acceptance note
+
+The documented severity scale classifies only WKN-API-01 as High among these three defects. WKN-API-02 and WKN-API-03 are Medium in Member 2's weakness report. Therefore, this evidence supports one major (High) RCA and two additional medium-severity RCAs; it does not support claiming two major defects. A second major RCA requires a separately confirmed Critical/High defect from the project team.
