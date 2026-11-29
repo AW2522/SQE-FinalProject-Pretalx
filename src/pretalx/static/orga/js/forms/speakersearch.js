@@ -177,7 +177,8 @@ const initSpeakerSearch = (select) => {
         maxItemText: "",
         callbackOnInit: function () {
             searchInput = this.input?.element || null
-            if (searchInput) searchInput.setAttribute("role", "searchbox")
+            // input[type="search"] already has the implicit searchbox role.
+            // Avoid overriding it with an incompatible explicit textbox role.
         },
         callbackOnCreateTemplates: () => ({
             choice: (...args) => {
