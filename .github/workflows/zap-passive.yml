@@ -1,0 +1,100 @@
+name: ZAP Passive Security Scan
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'tests/team/e2e/**'
+      - 'playwright.zap.config.ts'
+      - '.github/workflows/zap-passive.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  zap-passive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      PRETALX_DATA_DIR: ${{ runner.temp }}/pretalx-zap-data
+      PRETALX_CONFIG_FILE: ${{ github.workspace }}/scripts/pretalx.sqe.cfg
+      BASE_URL: http://127.0.0.1:8000
+      SPEAKER_EMAIL: speaker@sqe.test
+      SPEAKER_PASSWORD: SqeTest-2026!
+      ORGANISER_EMAIL: organiser@sqe.test
+      ORGANISER_PASSWORD: SqeTest-2026!
+      REVIEWER_EMAIL: reviewer@sqe.test
+      REVIEWER_PASSWORD: SqeTest-2026!
+      ADMIN_EMAIL: admin@sqe.test
+      ADMIN_PASSWORD: SqeTest-2026!
+      ZAP_API_KEY: ${{ secrets.ZAP_API_KEY || 'ci-zap-passive-key' }}
+      ZAP_PROXY_SERVER: http://127.0.0.1:8080
+      ZAP_TARGET: http://127.0.0.1:8000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: astral-sh/setup-uv@v5
+      - name: Install Python and frontend dependencies
+        run: |
+          uv sync --extra dev --inexact
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Seed synthetic Pretalx event and accounts
+        run: bash scripts/seed.sh
+      - name: Start Pretalx
+        run: |
+          bash scripts/start.sh > "$RUNNER_TEMP/pretalx-server.log" 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent "$BASE_URL/sqe-conf/" >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/pretalx-server.log"
+          exit 1
+      - name: Start OWASP ZAP in passive-only daemon mode
+        run: |
+          docker run --detach --name zap --network host             ghcr.io/zaproxy/zaproxy:stable             zap.sh -daemon -host 0.0.0.0 -port 8080             -config "api.key=$ZAP_API_KEY"             -config "api.addrs.addr.name=.*"             -config "api.addrs.addr.regex=true"
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent "http://127.0.0.1:8080/JSON/core/view/version/?apikey=$ZAP_API_KEY" >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          docker logs zap
+          exit 1
+      - name: Run speaker and organiser Playwright workflows through ZAP
+        run: npx playwright test --config=playwright.zap.config.ts
+      - name: Wait for passive scan and export evidence
+        if: always()
+        run: |
+          if docker ps --format '{{.Names}}' | grep -qx zap; then
+            python scripts/collect_zap_passive.py
+          else
+            echo "ZAP did not start; no scan report was produced."
+            exit 1
+          fi
+      - name: Upload ZAP and Playwright evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-passive-security-evidence
+          path: |
+            reports/zap/
+            reports/playwright/zap-html/
+            reports/playwright/zap-results/
+            ${{ runner.temp }}/pretalx-server.log
+          if-no-files-found: warn
